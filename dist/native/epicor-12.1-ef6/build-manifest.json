@@ -1,0 +1,222 @@
+{
+  "target": "epicor-12.1-ef6",
+  "epicorVersion": "5.1.100",
+  "nativeApi": "current",
+  "fileStoreEf": "ef6",
+  "company": "FERRYDEMO",
+  "owner": "FERRYOWNER",
+  "nativeContract": "ferry/2",
+  "browserClient": {
+    "contract": "ferry/browser-client/1",
+    "sdkVersion": "1.0.0",
+    "bytes": 309204,
+    "sha256": "8c5ec632883090c0c7ef020903ab00bec51987f66a68d1155c1edb58012db87c",
+    "exports": [
+      "createFerry",
+      "createEpicorCall",
+      "createBlobSource",
+      "validateFerryClientTypes"
+    ],
+    "declarations": {
+      "contract": "ferry/browser-types/1",
+      "bytes": 62377,
+      "sha256": "50fc87a3eeff083569c528cba524a130932e28ba5f38c1670c37470dfc5511cb",
+      "sourceSha256": "8c5ec632883090c0c7ef020903ab00bec51987f66a68d1155c1edb58012db87c",
+      "entryPoint": "ferry-browser-client.d.ts"
+    }
+  },
+  "qualification": "Build output; native qualification is separate",
+  "externalDependencies": [
+    "Silica contract 2",
+    "CallLib contract 1 with CallUBAQ"
+  ],
+  "packages": [
+    {
+      "library": "Ferry",
+      "file": "Ferry.efxj",
+      "sha256": "8bc04542b1536e649084482f4b74f1da8221d04033a4b5c0d11456918735ebaa",
+      "codeSha256": {
+        "Dispatch": "58e5620ba0120d326d67c67013f1c90620a7d85de2ca2c75cafa8e248d09d1f9",
+        "IoFramework": "f397a5e8d179c6556f21ed861d399745980393a510fbcd271764e73c2d7fc61f"
+      }
+    },
+    {
+      "library": "FerryStorage",
+      "file": "FerryStorage.efxj",
+      "sha256": "4f92a3f1e782be75f9fc9eaa54726a25359910ecdad2a27fca6a21cdc930a6c7",
+      "codeSha256": {
+        "FerryPlugin_FileStore": "bffd5836db5f6327a4503db323e55001d1a3c78a200002c64e6276c234f19410"
+      }
+    },
+    {
+      "library": "FerrySandbox",
+      "file": "FerrySandbox.efxj",
+      "sha256": "3626d9c7b0a17f736f506dd484588e60e1b33611f9c95f3415e3a83b58a8e45d",
+      "codeSha256": {
+        "FerryPlugin_SandboxFolder": "f041c2744fd8775963717950fb61a40ed3fc894a32df33e6fe52b97b0dd2e001"
+      }
+    },
+    {
+      "library": "FerryFileTransfer",
+      "file": "FerryFileTransfer.efxj",
+      "sha256": "f30d2cbd2736469022c5d5880fb474a5d5d0e1b45d6df712fad6d563af0e5ba2",
+      "codeSha256": {
+        "FerryPlugin_FileTransfer": "2995ba0b325c850fb70780e1bbc3e477d45553af9010056d1df1354526ab1ca3"
+      }
+    },
+    {
+      "library": "FerryZip",
+      "file": "FerryZip.efxj",
+      "sha256": "0b2ef9545468209a41e45554f855a57fe733f440fc6bcd3102945e9ee16e13cf",
+      "codeSha256": {
+        "FerryPlugin_Zip": "c422b535f15453b145e8986ae0a57197313f69cd862124dec82ffffb8ebf6ebf"
+      }
+    },
+    {
+      "library": "FerryCustomizationStore",
+      "file": "FerryCustomizationStore.efxj",
+      "sha256": "52db2171c2fe6c8b0b6ca2fc8434dd873a9c7cd91de04f7af62ae820cd98e52d",
+      "codeSha256": {
+        "FerryPlugin_CustomizationStore": "81c48d1d2146f9655f0b11c2ab2f817792a93a761f26371994c5dffb74d96244"
+      }
+    },
+    {
+      "library": "FerryEfx",
+      "file": "FerryEfx.efxj",
+      "sha256": "f0b6ec96d8cae58fa2ac52af65025c4a6b9363fd97f9cc7a62d66892a76e272a",
+      "codeSha256": {
+        "FerryPlugin_Efx": "ef3570fde0f51fdc54e2a3314a0123f13bcc41da057f63deee559cbf822e2bd0"
+      }
+    },
+    {
+      "library": "FerryBpm",
+      "file": "FerryBpm.efxj",
+      "sha256": "003a8264f440898435cf9aef97da2307d83af084f0929975548e9893c803b6a3",
+      "codeSha256": {
+        "FerryPlugin_Bpm": "dc660796350816ac2018c97052a3119dba777110f43cefdc765b50c8160a821d"
+      }
+    },
+    {
+      "library": "FerryBaq",
+      "file": "FerryBaq.efxj",
+      "sha256": "d24cd42ad5b12b0e05f49de9128380d78b5deab15bcb8ce18b2131887f1076eb",
+      "codeSha256": {
+        "FerryPlugin_Baq": "01d55f0dfc947d5f496549d4ff40413ee4d055f59b1039b77b9426e46558e676"
+      }
+    },
+    {
+      "library": "FerryTable",
+      "file": "FerryTable.efxj",
+      "sha256": "9431dfe5e40f4b6704bf62a47520a35f71902f32748fbdb57a112e46c2a3a461",
+      "codeSha256": {
+        "FerryPlugin_Table": "0aa8a629d81620067d586115176ce8f5d5fe8ebc84103ccdffa82ff6fba18b74"
+      }
+    },
+    {
+      "library": "FerryAttachments",
+      "file": "FerryAttachments.efxj",
+      "sha256": "3df18591271a84968904bfd2b02ae1ef1cf913254a1d522ecc3906932d207e4c",
+      "codeSha256": {
+        "FerryPlugin_Attachments": "00934c0cac5324112ac208d54f9ed489e66275300f2ac04230a19a59cd7ac9fb"
+      }
+    },
+    {
+      "library": "FerryReports",
+      "file": "FerryReports.efxj",
+      "sha256": "39ba33dafeb67786eb87d5bcad71fff04f5b4d7487a459720f56136227c9733d",
+      "codeSha256": {
+        "FerryPlugin_Reports": "c6e6d8180e8a3bd70338f227527324110a46eae743fa7f442fe30f36b73b94df"
+      }
+    },
+    {
+      "library": "FerryReportStore",
+      "file": "FerryReportStore.efxj",
+      "sha256": "2da5383259835e53aeddaf8645ad268ac7c8d069b517cf9af1b2b652ae41b6f5",
+      "codeSha256": {
+        "FerryPlugin_ReportStore": "fdb420d930c2b55aea094c1882782815d79fd49c523135aae86a4bdb31138cad"
+      }
+    },
+    {
+      "library": "FerrySystemMonitor",
+      "file": "FerrySystemMonitor.efxj",
+      "sha256": "20cabae244c765d0c7e18fc67338a9c3e121968b7b26fe243235d726020e6488",
+      "codeSha256": {
+        "FerryPlugin_SystemMonitor": "73b9c02eb2b826ed320ecbb12990e612310b6422edc0729adc87740772ea1489"
+      }
+    },
+    {
+      "library": "FerryServerReferences",
+      "file": "FerryServerReferences.efxj",
+      "sha256": "32b4a348b0065aaa7bc2fe61e754e648c81b6c683cc68445c16e2952a38febee",
+      "codeSha256": {
+        "FerryPlugin_ServerReferences": "fe7c128dde80fac919d9f816e4ec51390cbd2d4a67758e34a8c2de3376fefbbc"
+      }
+    },
+    {
+      "library": "FerrySsrs",
+      "file": "FerrySsrs.efxj",
+      "sha256": "ed7252ef716d6f43f3437009605ae23af382b4bcd72e7202e912ad9583fabf4e",
+      "codeSha256": {
+        "FerryPlugin_Ssrs": "9a4e54ff10fda021725c83d72f8e80bab0a485212b591bf10c4057adad8d86ce"
+      }
+    },
+    {
+      "library": "FerryLogs",
+      "file": "FerryLogs.efxj",
+      "sha256": "fb53943d164b0b8e1dd8b04b0476e043d74b0d8256e37efeb8c37d9b5902ed9c",
+      "codeSha256": {
+        "FerryPlugin_Logs": "800ed7496495f521abd3ed93e88cd4e29d6d50112c61745e70f7b5e9b9e5b539"
+      }
+    },
+    {
+      "library": "FerryWindowsEvents",
+      "file": "FerryWindowsEvents.efxj",
+      "sha256": "6d922291c0570a56ea831b6f14b5478ab8242ec63b71d87540256fae8c5e74bc",
+      "codeSha256": {
+        "FerryPlugin_WindowsEvents": "c7803f22221af54dac3f97d3d2ddae14cd974f94f2226a9ffbd42fe653b71b45"
+      }
+    },
+    {
+      "library": "FerryPostingLogs",
+      "file": "FerryPostingLogs.efxj",
+      "sha256": "b0330e1f5e06f5a6f8c41b8cec1323a0b3db457a3fe725186ffe6a717aec5cb4",
+      "codeSha256": {
+        "FerryPlugin_PostingLogs": "51edc6fd67ece5b68b04faf0d3ef0870b54f2e79b47439ce311bd0cdad03a24f"
+      }
+    },
+    {
+      "library": "FerryBOExport",
+      "file": "FerryBOExport.efxj",
+      "sha256": "32d9c280ce53d9a6bf47ead165bf919252f08a2131eadd180e2ea5d2bfbbe56b",
+      "codeSha256": {
+        "FerryPlugin_BOExport": "4ee511a42bf8af2039921c1df62614cb1bdfcee5343e19e96f847724668ba698"
+      }
+    },
+    {
+      "library": "FerryDbExport",
+      "file": "FerryDbExport.efxj",
+      "sha256": "46074e0ae48e12a0e597db0a4754180c0907e1d3e5d78a0b0c23cbb6816a15e8",
+      "codeSha256": {
+        "FerryPlugin_DbExport": "b0c081a5c1f8215e3a9b7365430aa9dbc33f2ac02faa8b39dc3a57aca3441dc9"
+      }
+    },
+    {
+      "library": "FerryClient",
+      "file": "FerryClient.efxj",
+      "sha256": "42136d36b0a84376d06144cd2e04fcf4c471c1579bff63f5f8e4bb880d53cd94",
+      "codeSha256": {
+        "Get": "58a22d72030364085d9082be48a042457676c2a470b2a1bd84db33efda8d9f73",
+        "GetTypes": "e1651bc00734bf07f0131cc3d0975f539bfd11b92320fe0fca593a3ebb997ef4"
+      }
+    }
+  ],
+  "optionalEvidenceProviders": [
+    "FerrySsrs",
+    "FerryLogs",
+    "FerryWindowsEvents",
+    "FerryPostingLogs",
+    "FerryBOExport",
+    "FerryDbExport"
+  ],
+  "evidenceQualification": "Optional unpublished source builds. Qualify compilation, access and runtime on the receiving system."
+}

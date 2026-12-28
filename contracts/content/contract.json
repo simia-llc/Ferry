@@ -1,0 +1,69 @@
+{
+  "schema": "ferry/native-content/1",
+  "operations": {
+    "content.search": {
+      "effect": "ownedState",
+      "required": [
+        "reportId",
+        "selectionMode",
+        "selection",
+        "query",
+        "caseSensitive",
+        "fields",
+        "pageSize"
+      ]
+    },
+    "content.relationships": {
+      "effect": "ownedState",
+      "required": [
+        "reportId",
+        "selectionMode",
+        "selection",
+        "mode",
+        "pageSize"
+      ]
+    },
+    "content.advance": {
+      "effect": "ownedState",
+      "required": [
+        "reportId",
+        "advanceId",
+        "maxCharacters",
+        "maxResults"
+      ]
+    },
+    "content.status": {
+      "effect": "read",
+      "required": [
+        "reportId"
+      ]
+    },
+    "content.page": {
+      "effect": "read",
+      "required": [
+        "reportId",
+        "pageSize"
+      ]
+    },
+    "content.close": {
+      "effect": "ownedState",
+      "required": [
+        "reportId"
+      ]
+    }
+  },
+  "selection": "Scalar Selection rows: Efx libraryId/functionId; Bpm source/methodCode/directiveId. Explicit empty selects none. All-readable Bpm requires SourceScopes rows with BO/DB/DQ values.",
+  "counters": "Exact decimal strings; page and per-advance work controls are positive Int32 values, reflecting native API and collection indexing, with no total scan cap.",
+  "matching": "Literal nonoverlapping ECMAScript Unicode simple folding, UTF-16 offsets zero-based and line/column one-based, unchanged legacy excerpt semantics.",
+  "lifetime": "Caller-owned report and advance UUIDs. Immutable admission; same-ID replay; checkpointed segments. Bpm rechecks current native source access before sensitive output; Efx reports are snapshots that pages serve without rereading libraries. Close preserves intent, owner, writer lock and report tombstone.",
+  "consistency": "One native definition capture per source; sources are separate observations. Captured content is not a transaction-wide database snapshot. Native definition and token allocation can be whole-source.",
+  "tables": [
+    "Hits",
+    "Edges",
+    "Coverage",
+    "Outcomes",
+    "Result",
+    "RecordFields"
+  ],
+  "fieldPresence": "RecordFields joins table/rowIndex/path/kind and preserves absent versus explicit null across heterogeneous scalar DataTable columns. SDK report pages restore the exact domain records."
+}

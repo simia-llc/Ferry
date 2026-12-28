@@ -1,0 +1,10 @@
+{
+  "schema": "ferry-review-pairs/1",
+  "about": "Provider apply operations that re-check a planDigest from a preview in the same provider. Clients use this to require a reviewed preview before the apply. Kept apart from the providers' operations.json because those rows are embedded in the provider packages.",
+  "pairs": [
+    { "plugin": "FerryEfx/FerryPlugin_Efx", "preview": "copy.preview", "apply": "copy.apply" },
+    { "plugin": "FerryEfx/FerryPlugin_Efx", "preview": "import.preview", "apply": "import.managed" },
+    { "plugin": "FerryBpm/FerryPlugin_Bpm", "preview": "copy.preview", "apply": "copy.apply" },
+    { "plugin": "FerryBpm/FerryPlugin_Bpm", "preview": "import.preview", "apply": "import.apply" }
+  ]
+}

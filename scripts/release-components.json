@@ -1,0 +1,115 @@
+{
+  "schema": "ferry-release-components/1",
+  "release": "1.0.1",
+  "contracts": {
+    "ferry": 2,
+    "io": 1,
+    "call": 1,
+    "silica": 2
+  },
+  "components": {
+    "Core": {
+      "version": "1.0.1",
+      "libraries": [
+        "Ferry",
+        "FerryClient"
+      ],
+      "requires": [
+        "Call"
+      ]
+    },
+    "Storage": {
+      "version": "1.0.1",
+      "libraries": [
+        "FerryStorage",
+        "FerrySandbox",
+        "FerryFileTransfer"
+      ],
+      "requires": [
+        "Core",
+        "Silica"
+      ]
+    },
+    "Archives": {
+      "version": "1.0.1",
+      "libraries": [
+        "FerryZip"
+      ],
+      "requires": [
+        "Core",
+        "Silica"
+      ]
+    },
+    "Development": {
+      "version": "1.0.1",
+      "libraries": [
+        "FerryEfx",
+        "FerryBpm",
+        "FerryCustomizationStore",
+        "FerryServerReferences"
+      ],
+      "requires": [
+        "Core",
+        "Silica"
+      ]
+    },
+    "Evidence": {
+      "version": "1.0.1",
+      "libraries": [
+        "FerryLogs",
+        "FerryWindowsEvents",
+        "FerryPostingLogs",
+        "FerryBOExport",
+        "FerryDbExport",
+        "FerrySsrs"
+      ],
+      "requires": [
+        "Core",
+        "Silica"
+      ]
+    },
+    "Data": {
+      "version": "1.0.1",
+      "libraries": [
+        "FerryBaq",
+        "FerryTable",
+        "FerryAttachments"
+      ],
+      "requires": [
+        "Core"
+      ]
+    },
+    "Reports": {
+      "version": "1.0.1",
+      "libraries": [
+        "FerryReports",
+        "FerryReportStore",
+        "FerrySystemMonitor"
+      ],
+      "requires": [
+        "Core"
+      ]
+    }
+  },
+  "external": {
+    "Call": {
+      "contract": 1,
+      "libraries": [
+        "CallLib"
+      ],
+      "pairedArtifact": "CallUBAQ",
+      "repository": "https://github.com/simia-llc/Call"
+    },
+    "Silica": {
+      "contract": 2,
+      "libraries": [
+        "Silica"
+      ],
+      "repository": "https://github.com/simia-llc/Silica"
+    }
+  },
+  "repositories": {
+    "Ferry": "https://github.com/simia-llc/Ferry",
+    "Silica": "https://github.com/simia-llc/Silica"
+  }
+}

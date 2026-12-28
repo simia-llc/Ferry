@@ -1,0 +1,923 @@
+{
+  "schema": "bpm-operations/1",
+  "provider": "FerryBpm/FerryPlugin_Bpm",
+  "name": "Bpm",
+  "qualification": "Reads and writes are qualified on 12.2 and 12.1 as the library owner. Native authorization still applies. Check each operation and target profile.",
+  "operations": [
+    {
+      "operation": "schema.describe",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "methods.list",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetList",
+      "effect": "read",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "BO",
+            "DB",
+            "DQ"
+          ]
+        },
+        {
+          "name": "systemCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "businessObject",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "directiveCounts",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "operation": "methods.read",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetRowsEx",
+      "effect": "read",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "businessObject",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "operation": "method.get",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetRowsEx",
+      "effect": "read",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "methodCode",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "operation": "directives.list",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetRowsEx",
+      "effect": "read",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "directiveGroup",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "isEnabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "businessObject",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "nameContains",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "operation": "workflow.get",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetKineticDirective",
+      "effect": "read",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "directiveId",
+          "type": "uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "operation": "context.get",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetRowsEx",
+      "effect": "read",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "methodCode",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "directiveId",
+          "type": "uuid",
+          "required": true
+        }
+      ]
+    },
+    {
+      "operation": "changes.preview",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "changes.apply",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "Update",
+      "effect": "nativeMutation",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "methodCode",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "operationId",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "expectedDigest",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "validation",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "none",
+            "report",
+            "require"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "directive.create",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetNewBpDirectiveEx+Update",
+      "effect": "nativeMutation",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "methodCode",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "directiveType",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "operationId",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "expectedDigest",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "operation": "validation.directive",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "ValidateKineticDirective",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "validation.code",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "ValidateCustomCode",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "validation.expression",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "ValidateExpression",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "completion.code",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetCustomCodeCompletionInfo",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "completion.expression",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetExpressionCodeCompletionInfo",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.widgets",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetWidgets",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.eol",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetEndOfLineSequence",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.references",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetAvailableReferences",
+      "effect": "read",
+      "advertised": true,
+      "note": "Ferry uses GetAvailableReferences, which only reads."
+    },
+    {
+      "operation": "authoring.variableTypes",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetDirectiveVariableTypes",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.identifier",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "IsValidIdentifier",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.dbEntities",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetDBEntityList",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.types",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetMatchedTypes",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.classes",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetMatchedClasses",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.externalFolders",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetFoldersForExternalAssemblies",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.groups",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetDirectiveGroups",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.entities",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetEntityList",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.services",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetBpmDirectiveServicesTS",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.tables",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetBpmDirectiveTablesTS",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "list",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "stat",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "read.begin",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "read.status",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "read",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "read.acquire",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "read.close",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "capture.open",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetRowsEx",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "export.capture",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "ExportByDirectiveGroup|ExportByService|ExportByTable",
+      "effect": "ownedState",
+      "advertised": true,
+      "parameters": [
+        {
+          "name": "captureId",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "group",
+            "service",
+            "table"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "capture.close",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "input.begin",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "input.write",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "input.seal",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "input.close",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "input.status",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "import.inspect",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "ShallowValidate (optional)",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "import.preview",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetDirectivesForMethodsCollection",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "import.apply",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "Import|ImportProtected",
+      "effect": "nativeMutation",
+      "advertised": true
+    },
+    {
+      "operation": "methods.register",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "RegisterMethodCustomization",
+      "effect": "nativeMutation",
+      "advertised": true
+    },
+    {
+      "operation": "triggers.prepare",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "PrepareTriggerDefinitions",
+      "effect": "nativeMutation",
+      "advertised": true
+    },
+    {
+      "operation": "ubaq.regenerate",
+      "service": "Ice.BO.BAQDesignerSvc",
+      "method": "RegenUpdatableQueryBpm",
+      "effect": "nativeMutation",
+      "advertised": true
+    },
+    {
+      "operation": "group.update",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "UpdateDirectives",
+      "effect": "nativeMutation",
+      "advertised": true
+    },
+    {
+      "operation": "group.delete",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "DeleteDirectiveGroup",
+      "effect": "nativeMutation",
+      "advertised": true
+    },
+    {
+      "operation": "operation.status",
+      "effect": "read",
+      "advertised": true
+    },
+    {
+      "operation": "operation.reconcile",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "operation.close",
+      "effect": "ownedState",
+      "advertised": true
+    },
+    {
+      "operation": "content.search",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selectionMode",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selection",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "fields",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.relationships",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selectionMode",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selection",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.advance",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "advanceId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "maxCharacters",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.status",
+      "effect": "read",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.page",
+      "effect": "read",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.close",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "copy.preview",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetRowsEx+GetNewBpDirectiveEx+Update",
+      "effect": "read",
+      "advertised": true,
+      "implementation": "source",
+      "qualification12_2": "owner-verified on 12.2 (DQ group copy); BO/DB portability unqualified",
+      "qualification12_1": "owner-observed on 12.1 (disabled BO copy)",
+      "qualification11_3_200": "owner-verified on 11.3.200 (disabled BO copy between UD methods)",
+      "parameters": []
+    },
+    {
+      "operation": "copy.apply",
+      "service": "Ice.BO.BpMethodSvc",
+      "method": "GetRowsEx+GetNewBpDirectiveEx+Update",
+      "effect": "nativeMutation",
+      "advertised": true,
+      "implementation": "source",
+      "qualification12_2": "owner-verified on 12.2 (DQ group copy); BO/DB portability unqualified",
+      "qualification12_1": "allowed; disabled BO copy observed on 12.1; bodyless sources save an empty workflow, pending live qualification",
+      "qualification11_3_200": "owner-verified on 11.3.200 (disabled BO copy between UD methods); the only qualified classic write",
+      "parameters": [
+        {
+          "name": "operationId",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "planDigest",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "browse": {
+    "version": 2,
+    "places": [
+      { "id": "bpm", "title": "BPM", "icon": "method", "folder": "home", "category": "Development", "order": 2, "description": "Business process management directives" }
+    ],
+    "maps": {
+      "source": { "BO": "Method directives", "DQ": "BAQ directives", "DB": "Data directives" },
+      "directiveType": { "BO.1": "Pre-processing", "BO.2": "Base processing", "BO.3": "Post-processing", "DQ.1": "Pre-processing", "DQ.2": "Base processing", "DQ.3": "Post-processing", "DB.0": "In-transaction", "DB.1": "Standard" },
+      "visibilityScope": { "0": "Company specific", "1": "Tenant specific", "2": "Global" }
+    },
+    "values": {
+      "source": "{source|map:source}",
+      "directiveType": "{directiveType|map:directiveType:source}",
+      "visibilityScope": "{visibilityScope|map:visibilityScope}",
+      "isEnabled": "{isEnabled|flag:Enabled:Disabled}",
+      "isUpToDate": "{isUpToDate|flag:Up to date:Outdated}",
+      "disabled": "{disabled|flag:Disabled:Enabled}"
+    },
+    "columns": [ { "name": "type", "filterable": true }, { "name": "order" }, { "name": "group" } ],
+    "fileActions": [
+      { "id": "import", "label": "Import BPM directives…", "icon": "import", "operation": "import.apply", "handler": "bpm.import", "extensions": [ "bpm" ], "danger": true, "form": { "title": "Import", "fields": [] } }
+    ],
+    "folders": {
+      "home": {
+        "order": "user",
+        "about": [ "Method, BAQ and data directives. Open a group to list its methods." ],
+        "entries": [
+          { "title": "Method directives", "folder": "methods", "scope": { "source": "BO" } },
+          { "title": "BAQ directives", "folder": "methods", "scope": { "source": "DQ" } },
+          { "title": "Data directives", "folder": "methods", "scope": { "source": "DB" } }
+        ]
+      },
+      "methods": {
+        "order": "user",
+        "about": [ "{title}: methods registered for directives. Open one to see its directives." ],
+        "search": { "operation": "directives.list", "arg": "nameContains", "rows": "items", "item": "directive", "title": "Search directives by name",
+          "args": { "source": { "from": "scope.source", "required": true } }, "passes": { "methodCode": "bpMethodCode" },
+          "sort": [ { "field": "bpMethodCode" }, { "field": "directiveType", "numeric": true }, { "field": "order", "numeric": true } ],
+          "why": "Matches directive names containing the text, ignoring case. For BAQ directives Epicor returns only updatable BAQs of this company that you own or that are shared." },
+        "list": { "operation": "methods.list", "rows": "items", "pages": "all", "item": "method",
+          "args": { "source": { "from": "scope.source", "required": true }, "directiveCounts": true },
+          "where": { "field": "directiveCount", "notIn": [ 0 ] },
+          "why": "Only methods with directives: Epicor creates a hook for every BAQ method, so most listed BAQ methods have no directive." }
+      },
+      "directives": {
+        "list": { "operation": "method.get", "rows": "bpDirective", "item": "directive",
+          "args": { "source": { "from": "scope.source", "required": true }, "methodCode": { "from": "item.bpMethodCode", "required": true } },
+          "sort": [ { "field": "directiveType", "numeric": true }, { "field": "order", "numeric": true }, { "field": "name" } ],
+          "errors": { "NOT_FOUND": { "title": "Epicor hides this method",
+            "message": "Epicor lists this method but won’t return it to you. It usually belongs to an Epicor system BAQ or to another user’s private BAQ." } } }
+      }
+    },
+    "items": {
+      "method": {
+        "key": [ "bpMethodCode" ], "title": "{bpMethodCode}", "description": "{name/description}", "icon": "method", "opens": "directives", "passes": { "methodCode": "bpMethodCode" },
+        "status": "{disabled|flag:Disabled:Enabled}",
+        "type": { "join": " ", "parts": [ "{directiveCount|plural:directive}", "({directiveCount|minus:enabledDirectiveCount} off)" ] },
+        "preview": [
+          { "block": "live", "read": { "operation": "method.get", "args": { "source": { "from": "scope.source", "required": true }, "methodCode": { "from": "item.bpMethodCode", "required": true } } },
+            "show": [
+              { "block": "header", "row": "bpMethod.0", "icon": "method", "title": "{bpMethodCode}", "subtitle": "{name/description}" },
+              { "block": "facts", "fields": [
+                { "label": "Source", "value": "{scope.source|map:source}" },
+                { "label": "Status", "value": "{bpMethod.0.disabled|flag:Disabled:Enabled}" },
+                { "label": "Directives", "value": "{bpDirective|count}" } ] },
+              { "block": "lines", "heading": "Directives", "rows": "bpDirective",
+                "sort": [ { "field": "directiveType", "numeric": true }, { "field": "order", "numeric": true }, { "field": "name" } ],
+                "icon": { "when": { "field": "isEnabled", "in": [ true, "true", 1 ] }, "then": "directive", "else": "directiveOff" },
+                "title": "{name/directiveID}",
+                "subtitle": { "join": " · ", "parts": [ "{directiveType|map:directiveType:source}", "order {order}", "{directiveGroup}" ] } },
+              { "block": "table", "title": "Arguments", "rows": "bpArgument", "order": "order", "skip": [ "source", "bpMethodCode" ] },
+              { "block": "properties", "row": "bpMethod.0" }
+            ] }
+        ],
+        "actions": [
+          { "id": "method.export", "label": "Export directives", "icon": "export", "operation": "export.capture", "handler": "bpm.method.export" },
+          { "id": "method.docs", "label": "Documentation (Markdown)", "icon": "note", "operation": "method.get", "handler": "bpm.method.docs" },
+          { "id": "method.compiled", "label": "Show compiled assembly", "icon": "package", "operation": "method.get", "handler": "bpm.method.compiled" },
+          { "id": "method.register", "label": "Advanced: Register method", "icon": "settings", "advanced": true, "danger": true, "operation": "methods.register", "handler": "bpm.advanced", "args": { "kind": "register" }, "when": { "field": "scope.source", "in": [ "BO" ] },
+            "confirm": { "title": "Register method for {bpMethodCode}?", "message": "Registers {name} on {businessObject} for BPM. The method name matches by prefix, so similarly named methods (for example {name}Attch) are registered too." } },
+          { "id": "method.triggers", "label": "Advanced: Prepare triggers", "icon": "settings", "advanced": true, "danger": true, "operation": "triggers.prepare", "handler": "bpm.advanced", "args": { "kind": "triggers" }, "when": { "field": "scope.source", "in": [ "DB" ] },
+            "confirm": { "title": "Prepare triggers for {bpMethodCode}?", "message": "Prepares data triggers for this method’s table." } },
+          { "id": "method.ubaq", "label": "Advanced: Regenerate updatable BAQ", "icon": "settings", "advanced": true, "danger": true, "operation": "ubaq.regenerate", "handler": "bpm.advanced", "args": { "kind": "ubaq" },
+            "when": [ { "field": "scope.source", "in": [ "DQ" ] }, { "field": "bpMethodCode", "notPattern": "^[^.]+\\._/" } ],
+            "confirm": { "title": "Regenerate updatable BAQ for {bpMethodCode}?", "message": "Regenerates the BPM code for this BAQ. Epicor gives its base directive a new identity and can change a custom base directive’s visibility; only do this for BAQs whose directives you own." } }
+        ]
+      },
+      "directive": {
+        "key": [ "directiveID" ], "title": "{name/directiveID}", "description": "{description}", "type": "Directive", "icon": "directive", "layout": "wide",
+        "status": "{isEnabled|flag:Enabled:Disabled}",
+        "meta": { "type": "{directiveType|map:directiveType:source}", "order": "{order}", "group": "{directiveGroup}" },
+        "preview": [
+          { "block": "header", "icon": "directive", "title": "{name/directiveID}", "subtitle": "{scope.methodCode}" },
+          { "block": "chips", "chips": [ "{isEnabled|flag:Enabled:Disabled}", "{directiveType|map:directiveType:source}", "{isUpToDate|flag:Up to date:Outdated}", "{visibilityScope|map:visibilityScope}", "Order {order}", "Group {directiveGroup}" ] },
+          { "block": "text", "field": "description", "label": "Description" },
+          { "block": "handler", "handler": "bpm.workflow" },
+          { "block": "properties", "title": "Directive properties", "skip": [ "Description" ] },
+          { "block": "table", "title": "Method arguments", "rows": "listed.bpArgument", "order": "order", "skip": [ "source", "bpMethodCode" ] }
+        ],
+        "actions": [
+          { "id": "disable", "label": "Disable directive", "icon": "power", "operation": "changes.apply", "handler": "bpm.directive.toggle", "args": { "enable": false },
+            "when": [ { "field": "isEnabled", "in": [ true, "true", 1 ] }, { "field": "scope.methodCode", "notPattern": "^[^.]+\\._/" } ],
+            "confirm": { "title": "Disable “{name/directiveID}”?", "message": "It stops running on this method until enabled again." } },
+          { "id": "enable", "label": "Enable directive", "icon": "power", "operation": "changes.apply", "handler": "bpm.directive.toggle", "args": { "enable": true }, "danger": false,
+            "when": [ { "field": "isEnabled", "notIn": [ true, "true", 1 ] }, { "field": "scope.methodCode", "notPattern": "^[^.]+\\._/" } ],
+            "confirm": { "title": "Enable “{name/directiveID}”?", "message": "Epicor validates and compiles it first; it runs on this method once enabled." } },
+          { "id": "edit", "label": "Edit order, group and description…", "icon": "note", "operation": "changes.apply", "handler": "bpm.directive.edit", "danger": false,
+            "when": { "field": "scope.methodCode", "notPattern": "^[^.]+\\._/" }, "form": { "title": "Directive “{name/directiveID}”", "fields": [] } },
+          { "id": "delete", "label": "Delete directive", "icon": "trash", "operation": "changes.apply", "handler": "bpm.directive.delete",
+            "when": { "field": "scope.methodCode", "notPattern": "^[^.]+\\._/" },
+            "confirm": { "title": "Delete directive “{name/directiveID}”?", "typeToConfirm": "{name/directiveID}",
+              "message": "This removes the directive from the method. Export the method first if you may need it back." } },
+          { "id": "group.export", "label": "Export group “{directiveGroup}”", "icon": "export", "operation": "export.capture", "handler": "bpm.group.export",
+            "when": { "field": "directiveGroup", "present": true } },
+          { "id": "group.update", "label": "Advanced: Update group “{directiveGroup}”…", "icon": "settings", "advanced": true, "danger": true, "operation": "group.update", "handler": "bpm.group.update",
+            "when": [ { "field": "directiveGroup", "present": true }, { "field": "scope.methodCode", "notPattern": "^[^.]+\\._/" } ],
+            "form": { "title": "Update directive group “{directiveGroup}”",
+              "note": "Applies to every directive in the group. The values start from this directive’s settings.",
+              "fields": [
+                { "name": "newDirectiveGroup", "label": "Group name (repeat it to keep it)", "value": "{directiveGroup}", "required": true },
+                { "name": "isEnabled", "label": "Enabled", "value": "{isEnabled|flag:true:false}", "options": [ [ "true", "Enabled" ], [ "false", "Disabled" ] ] },
+                { "name": "visibilityScope", "label": "Visibility scope", "value": "{visibilityScope}", "required": true,
+                  "options": [ [ "0", "Company specific" ], [ "1", "Tenant specific" ], [ "2", "Global" ] ] },
+                { "name": "reenterMax", "label": "Re-entry limit (a whole number)", "value": "{reenterMax}", "required": true } ] } },
+          { "id": "group.delete", "label": "Advanced: Delete group “{directiveGroup}”", "icon": "trash", "advanced": true, "danger": true, "operation": "group.delete", "handler": "bpm.group.delete",
+            "when": [ { "field": "directiveGroup", "present": true }, { "field": "scope.methodCode", "notPattern": "^[^.]+\\._/" } ],
+            "confirm": { "title": "Delete directive group “{directiveGroup}”?", "typeToConfirm": "{directiveGroup}", "message": "This deletes the group’s method and data directives. Epicor leaves any BAQ directives in it. Export the group first." } }
+        ]
+      }
+    }
+  },
+  "excluded": [
+    {
+      "method": "DeleteByID",
+      "reason": "Removes the BpMethod row but leaves its BpArgument rows; no native service can read or remove them, and re-registering the method then fails on PK_BpArgument. Delete directives with changes.apply or group.delete instead."
+    },
+    {
+      "method": "RecompileDirectives",
+      "reason": "Tenant-wide recompilation has no bounded, verifiable effect."
+    },
+    {
+      "method": "CleanupDirectives",
+      "reason": "Tenant-wide cleanup has no bounded, verifiable effect."
+    },
+    {
+      "method": "InvalidateCaches",
+      "reason": "Process-wide cache effect without a verifiable receipt."
+    },
+    {
+      "method": "UpdateExt",
+      "reason": "Alternate write path without evidence; Update covers the same rows."
+    },
+    {
+      "method": "ImportBySource",
+      "reason": "Alternate import path without evidence."
+    },
+    {
+      "method": "ImportMethod",
+      "reason": "Insufficient native qualification; Import with the duplicate guard covers package restore."
+    },
+    {
+      "method": "GetAvailableReferencesWithFilter",
+      "reason": "GetAvailableReferences gives the same reference list and only reads, so Ferry uses it instead."
+    },
+    {
+      "method": "DynamicQuerySvc.*ByID",
+      "reason": "Executing a UBAQ is execution, outside a definition provider."
+    }
+  ]
+}

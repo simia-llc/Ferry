@@ -1,0 +1,23 @@
+{
+  "name": "@simia-llc/ferry",
+  "version": "1.0.0",
+  "type": "module",
+  "types": "./ferry-browser-client.d.ts",
+  "exports": {
+    ".": {
+      "types": "./ferry-browser-client.d.ts",
+      "import": "./client.mjs",
+      "default": "./client.mjs"
+    },
+    "./epicor": {
+      "types": "./ferry-browser-client.d.ts",
+      "import": "./client.mjs",
+      "default": "./client.mjs"
+    },
+    "./blob-source": {
+      "types": "./ferry-browser-client.d.ts",
+      "import": "./client.mjs",
+      "default": "./client.mjs"
+    }
+  }
+}

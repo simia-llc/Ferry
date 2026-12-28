@@ -1,0 +1,23 @@
+{
+  "schema": "ferry-io/1",
+  "protocol": "ferry/2",
+  "ioContractVersion": 1,
+  "storageContractVersion": 1,
+  "scalarCells": ["string", "boolean", "finite-exact-number", "null"],
+  "unknown": "null or explicit unknown; never omitted proof inferred from provider name",
+  "descriptorJoin": "PluginId",
+  "collections": {
+    "IoOperations": { "identity": ["PluginId", "Operation", "Route"], "fields": ["Kind", "Support", "IdentityOutcome", "CaptureConsistency", "ListingConsistency", "RecoveryModel", "WholeObjectBuffering", "EvidenceRef"] },
+    "IoPolicies": { "identity": ["PluginId", "Operation", "PolicyKind", "Value"], "fields": ["Enforcement"] },
+    "IoConditions": { "identity": ["PluginId", "Operation", "TokenKind", "EnforcementPoint"], "fields": ["Atomic", "Support", "EvidenceRef"] },
+    "IoMetadata": { "identity": ["PluginId", "Field"], "fields": ["Meaning", "ValueType", "Readable", "Writable", "Clearable", "PreservationMode", "WritePath"] },
+    "IoRelations": { "identity": ["PluginId", "Relation", "EvidenceKind"], "fields": ["Support", "IdentityFields"] }
+  },
+  "supportValues": ["supported", "unavailable", "unknown"],
+  "semanticValidation": ["all five collections required when extension version is present", "zero and singleton collections retain array identity", "reject duplicate semantic identities", "reject nested or lossy cells", "atomic is boolean or null", "reject unsupported extension version"],
+  "nestedRequests": { "mechanism": "existing typed table paths and CollectionTables.Path", "endpoints": ["Intent.Source", "Intent.Destination"], "endpointFields": ["Plugin", "Location"], "batchItem": "Item.Intent with Item.Dependencies scalar ItemId rows", "metadataActions": "Intent.Metadata.Actions scalar discriminated rows", "opaqueJsonStrings": false },
+  "identityEncoding": "UTF-8 tagged length records; ordinal UTF-16 object ordering; ordered arrays; IEEE-754 network hex for nonintegral numbers",
+  "phases": ["admissionPending", "admitted", "captureIntent", "transfer", "uploadIntent", "metadataReady", "metadataIntent", "removalReady", "removalIntent", "mutationIntent", "complete", "partial", "cancelled", "unknown", "closed"],
+  "outcomeAuthority": "host-owned immutable intent and retained child receipt; never client completion flags",
+  "implementation": ["src/io-contract.mjs", "src/datasets.mjs", "server/TypedBridge.template.cs", "server/IoOperations.cs", "server/IoBatches.cs"]
+}

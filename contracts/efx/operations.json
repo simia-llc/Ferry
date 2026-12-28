@@ -1,0 +1,1192 @@
+{
+  "schema": "efx-operations/1",
+  "provider": "FerryEfx/FerryPlugin_Efx",
+  "name": "Efx",
+  "operations": [
+    {
+      "operation": "changes.apply",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "ApplyChangesWithDiagnostics",
+      "parameters": [
+        {
+          "name": "libraryTableset",
+          "type": "Ice.Tablesets.EfxLibraryTableset",
+          "class": "Ice.Tablesets.EfxLibraryTableset",
+          "required": true,
+          "direction": "ref",
+          "isRef": true,
+          "isDirectional": true,
+          "isDataset": true
+        },
+        {
+          "name": "diagnostics",
+          "type": "array",
+          "required": false,
+          "direction": "out",
+          "isOut": true,
+          "isDirectional": true
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "owner.change",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "ChangeOwner",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "userId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "lifecycle.demote",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "DemoteFromProduction",
+      "parameters": [
+        {
+          "name": "libraryID",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "dependencies.cycle",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "DetectCircularReferences",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "referencedLibraries",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "dependencies.order",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "DetermineInstallationOrder",
+      "parameters": [
+        {
+          "name": "libraryIds",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "export.capture",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "ExportLibrary",
+      "parameters": [
+        {
+          "name": "libraryID",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "options",
+          "type": "Ice.Lib.EfxLibraryDesigner.ExportOptions",
+          "class": "Ice.Lib.EfxLibraryDesigner.ExportOptions",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "ownedState",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "defaults.get",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetDefaults",
+      "parameters": [],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "function.info",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetFunctionInfo",
+      "parameters": [
+        {
+          "name": "options",
+          "type": "Ice.Lib.EfxLibraryDesigner.FunctionInfoSearchOptions",
+          "class": "Ice.Lib.EfxLibraryDesigner.FunctionInfoSearchOptions",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "functions.search",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetFunctionList",
+      "parameters": [
+        {
+          "name": "options",
+          "type": "Ice.Lib.EfxLibraryDesigner.FunctionSearchOptions",
+          "class": "Ice.Lib.EfxLibraryDesigner.FunctionSearchOptions",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "functions.list",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetFunctionList2",
+      "parameters": [
+        {
+          "name": "functionIDStartsWith",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "kind",
+          "type": "integer",
+          "format": "int32",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "libraryID",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "workflow.get",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetKineticFunction",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "functionId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": true,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "definitions.get",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetLibraries",
+      "parameters": [
+        {
+          "name": "libraryIds",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "definition.get",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetLibrary",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "library.info",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetLibraryInfo",
+      "parameters": [
+        {
+          "name": "options",
+          "type": "Ice.Lib.EfxLibraryDesigner.LibraryInfoSearchOptions",
+          "class": "Ice.Lib.EfxLibraryDesigner.LibraryInfoSearchOptions",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "libraries.search",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetLibraryList",
+      "parameters": [
+        {
+          "name": "options",
+          "type": "Ice.Lib.EfxLibraryDesigner.LibrarySearchOptions",
+          "class": "Ice.Lib.EfxLibraryDesigner.LibrarySearchOptions",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "libraries.list",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetLibraryList2",
+      "parameters": [
+        {
+          "name": "kind",
+          "type": "integer",
+          "format": "int32",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "rollOutMode",
+          "type": "integer",
+          "format": "int32",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "startsWith",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "status",
+          "type": "integer",
+          "format": "int32",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "import.apply",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "ImportLibrary",
+      "parameters": [
+        {
+          "name": "libraryPackage",
+          "type": "string",
+          "format": "byte",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "options",
+          "type": "Ice.Lib.EfxLibraryDesigner.ImportOptions",
+          "class": "Ice.Lib.EfxLibraryDesigner.ImportOptions",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "install.apply",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "InstallLibrary",
+      "parameters": [
+        {
+          "name": "libraryPackage",
+          "type": "string",
+          "format": "byte",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "options",
+          "type": "Ice.Lib.EfxLibraryDesigner.InstallOptions",
+          "class": "Ice.Lib.EfxLibraryDesigner.InstallOptions",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "identifier.function",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "IsValidFunctionId",
+      "parameters": [
+        {
+          "name": "proposedValue",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "identifier.parameter",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "IsValidFunctionParam",
+      "parameters": [
+        {
+          "name": "proposedValue",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "identifier.library",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "IsValidLibraryId",
+      "parameters": [
+        {
+          "name": "proposedValue",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "read",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "lifecycle.lock",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "LockLibrary",
+      "parameters": [
+        {
+          "name": "libraryID",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "native-unavailable",
+      "qualification12_1": "unqualified",
+      "advertised": false
+    },
+    {
+      "operation": "lifecycle.promote",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "PromoteToProduction",
+      "parameters": [
+        {
+          "name": "libraryID",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "lifecycle.regenerateAll",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "RegenerateAllLibraries",
+      "parameters": [],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "reason": "Global native effect without a bounded, verifiable receipt",
+      "advertised": false
+    },
+    {
+      "operation": "lifecycle.regenerate",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "RegenerateLibrary",
+      "parameters": [
+        {
+          "name": "libraryID",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "native-unavailable",
+      "qualification12_1": "unqualified",
+      "advertised": false
+    },
+    {
+      "operation": "lifecycle.release",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "ReleaseLibrary",
+      "parameters": [
+        {
+          "name": "libraryID",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": false
+    },
+    {
+      "operation": "lifecycle.uninstall",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "UninstallLibrary",
+      "parameters": [
+        {
+          "name": "libraryId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ],
+      "effect": "nativeMutation",
+      "deprecated": false,
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "schema.describe",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "capture.open",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "changes.preview",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "library.create",
+      "effect": "nativeMutation",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "operation.status",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "operation.reconcile",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "list",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "stat",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "read.status",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "read.begin",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "read",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "read.acquire",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "read.close",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "validation.code",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "completion.code",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "validation.workflow",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "validation.expression",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "completion.expression",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.widgets",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.eol",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.references",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.dbEntities",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.entities",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.identifier",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.types",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "expression.preprocess",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.serviceKinds",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.services",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.serviceApi",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.tableset",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "authoring.tablesetInCompany",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "input.begin",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "input.write",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "input.seal",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "input.status",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "unqualified-provider",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "input.close",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "import.inspect",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "import.preview",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "capture.close",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "operation.close",
+      "effect": "ownedState",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "selection.preview",
+      "effect": "read",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified",
+      "advertised": true
+    },
+    {
+      "operation": "import.managed",
+      "effect": "nativeMutation",
+      "implementation": "source",
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "native-owner-observed",
+      "advertised": true
+    },
+    {
+      "operation": "export.selection",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "administrator-observed",
+      "qualification12_1": "unqualified"
+    },
+    {
+      "operation": "content.search",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selectionMode",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selection",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "fields",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "prefilter",
+          "type": "string",
+          "required": false,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.relationships",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selectionMode",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "selection",
+          "type": "array",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.advance",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "advanceId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "maxCharacters",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.status",
+      "effect": "read",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.page",
+      "effect": "read",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "content.close",
+      "effect": "ownedState",
+      "implementation": "source",
+      "advertised": true,
+      "qualification12_2": "unqualified-candidate",
+      "qualification12_1": "unqualified-candidate",
+      "parameters": [
+        {
+          "name": "reportId",
+          "type": "string",
+          "required": true,
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "operation": "libraries.stamps",
+      "effect": "read",
+      "implementation": "unavailable",
+      "advertised": false,
+      "qualification12_2": "native-revision-route-unavailable",
+      "qualification12_1": "unqualified",
+      "parameters": [
+        {
+          "name": "selectionMode",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "libraryIds",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "unavailableReason": "Native metadata DTOs omit revisions; Efx revision tables are absent from the Function Db model. Requires a supported authorized lightweight route."
+    },
+    {
+      "operation": "copy.preview",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetLibrary+ExportLibrary+ImportLibrary",
+      "effect": "read",
+      "advertised": true,
+      "implementation": "source",
+      "qualification12_2": "pending-owned-copy-qualification",
+      "qualification12_1": "build-only",
+      "parameters": []
+    },
+    {
+      "operation": "copy.apply",
+      "service": "Ice.Lib.EfxLibraryDesignerSvc",
+      "method": "GetLibrary+ExportLibrary+ImportLibrary",
+      "effect": "nativeMutation",
+      "advertised": true,
+      "implementation": "source",
+      "qualification12_2": "pending-owned-copy-qualification",
+      "qualification12_1": "native-owner-observed",
+      "parameters": [
+        {
+          "name": "operationId",
+          "type": "uuid",
+          "required": true
+        },
+        {
+          "name": "planDigest",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

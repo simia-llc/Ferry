@@ -1,0 +1,161 @@
+{
+  "schema": "baq-operations/1",
+  "provider": "FerryBaq/FerryPlugin_Baq",
+  "name": "Baq",
+  "qualification": "Read-only provider. Runtime-tested on Kinetic 2026.100. On Kinetic 2024.2, compile, discovery and read-only smoke checks pass. Kinetic 2025.2 is not runtime-tested. Native authorization still applies.",
+  "operations": [
+    { "operation": "schema.describe", "effect": "read", "advertised": true },
+    {
+      "operation": "queries.list", "service": "Ice.BO.BAQDesignerSvc", "method": "GetList", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "cursor", "type": "string", "required": false },
+        { "name": "prefix", "type": "string", "required": false },
+        { "name": "authorId", "type": "string", "required": false },
+        { "name": "isShared", "type": "boolean", "required": false },
+        { "name": "systemFlag", "type": "boolean", "required": false },
+        { "name": "updatable", "type": "boolean", "required": false },
+        { "name": "extQuery", "type": "boolean", "required": false }
+      ]
+    },
+    {
+      "operation": "query.get", "service": "Ice.BO.BAQDesignerSvc", "method": "GetByID", "effect": "read", "advertised": true,
+      "parameters": [ { "name": "queryId", "type": "string", "required": true } ]
+    },
+    {
+      "operation": "export.capture", "service": "Ice.BO.BAQDesignerSvc", "method": "ExportBaq", "effect": "ownedState", "advertised": true,
+      "parameters": [
+        { "name": "captureId", "type": "string", "required": true },
+        { "name": "queryIds", "type": "string[]", "required": true }
+      ]
+    },
+    {
+      "operation": "results.capture", "service": "Ice.BO.DynamicQuerySvc", "method": "ExecuteByID", "effect": "ownedState", "advertised": true,
+      "parameters": [
+        { "name": "captureId", "type": "string", "required": true },
+        { "name": "queryId", "type": "string", "required": true },
+        { "name": "format", "type": "string", "required": true, "enum": [ "csv", "jsonl" ] },
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "parameters", "type": "{parameterId,value}[]", "required": false },
+        { "name": "maxRows", "type": "integer", "required": false },
+        { "name": "maxPages", "type": "integer", "required": false }
+      ]
+    },
+    { "operation": "capture.status", "effect": "read", "advertised": true, "parameters": [ { "name": "captureId", "type": "string", "required": true } ] },
+    { "operation": "capture.cancel", "effect": "ownedState", "advertised": true, "parameters": [ { "name": "captureId", "type": "string", "required": true } ] },
+    { "operation": "capture.close", "effect": "ownedState", "advertised": true, "parameters": [ { "name": "captureId", "type": "string", "required": true } ] },
+    { "operation": "list", "effect": "read", "advertised": true },
+    { "operation": "stat", "effect": "read", "advertised": true },
+    { "operation": "read.begin", "effect": "ownedState", "advertised": true },
+    { "operation": "read.status", "effect": "read", "advertised": true },
+    { "operation": "read", "effect": "read", "advertised": true },
+    { "operation": "read.acquire", "effect": "read", "advertised": true },
+    { "operation": "read.close", "effect": "ownedState", "advertised": true }
+  ],
+  "browse": {
+    "version": 2,
+    "places": [
+      { "id": "baq", "title": "BAQs", "icon": "query", "folder": "queries", "category": "Development", "order": 3, "description": "Business Activity Queries" }
+    ],
+    "columns": [ { "name": "author", "filterable": true }, { "name": "kind", "filterable": true } ],
+    "folders": {
+      "queries": {
+        "order": "user",
+        "about": [ "Business Activity Queries you can see. Open one for its definition; export, run or compare it from its menu." ],
+        "list": { "operation": "queries.list", "args": { "pageSize": 0 }, "rows": "items", "item": "query",
+          "why": "pageSize 0 asks Epicor for the complete list in one call, which is quick even for a large query catalog." },
+        "actions": [
+          { "id": "exportSeveral", "label": "Export several BAQs…", "icon": "export", "operation": "export.capture", "handler": "baq.exportSeveral",
+            "form": { "title": "Export BAQs",
+              "note": "One ZIP with a .baq file per query and a manifest. A query that can’t be exported is listed in the manifest; the rest still export.",
+              "fields": [ { "name": "ids", "label": "Query IDs (comma or one per line)", "multiline": true, "required": true } ] } }
+        ]
+      }
+    },
+    "items": {
+      "query": {
+        "key": [ "queryID" ], "title": "{queryID}", "description": "{description}", "type": "Query", "time": "lastUpdated", "icon": "query", "layout": "wide",
+        "meta": {
+          "author": "{authorID}",
+          "kind": { "join": ", ", "parts": [ "{systemFlag|flag:System}", "{isShared|flag:Shared:Private}", "{updatable|flag:Updatable}", "{extQuery|flag:External}", "{isProtected|flag:Protected}" ] }
+        },
+        "download": { "location": { "queryId": { "from": "item.queryID", "required": true }, "representation": "query.baq" }, "name": "{queryID}.baq" },
+        "preview": [
+          { "block": "live", "read": { "operation": "query.get", "args": { "queryId": { "from": "item.queryID", "required": true } } },
+            "lookups": {
+              "subquery": { "rows": "querySubQueryDesigner", "key": "subQueryID", "value": "{name}" },
+              "tables": { "rows": "queryTableDesigner", "key": "subQueryID", "value": "{alias/tableID}", "join": ", " }
+            },
+            "show": [
+              { "block": "header", "row": "dynamicQueryDesigner.0", "icon": "query", "title": "{queryID}", "subtitle": "{description}" },
+              { "block": "chips", "row": "dynamicQueryDesigner.0", "chips": [ "{systemFlag|flag:System}", "{isShared|flag:Shared:Private}", "{updatable|flag:Updatable}", "{extQuery|flag:External}", "{isProtected|flag:Protected}" ] },
+              { "block": "facts", "fields": [
+                { "label": "Author", "value": "{dynamicQueryDesigner.0.authorID}" },
+                { "label": "Company", "value": "{dynamicQueryDesigner.0.company}", "otherwise": "All companies" },
+                { "label": "Security", "value": "{dynamicQueryDesigner.0.secCode}" },
+                { "label": "Last changed", "value": "{dynamicQueryDesigner.0.lastUpdatedBy} · {dynamicQueryDesigner.0.lastUpdated}" },
+                { "label": "Definition digest", "value": "{sourceDigest|head:16}" } ] },
+              { "block": "table", "title": "Subqueries", "rows": "querySubQueryDesigner", "showEmpty": true, "columns": [
+                { "label": "Name", "value": "{name}" }, { "label": "Type", "value": "{type}" }, { "label": "Tables", "value": "{subQueryID|lookup:tables}" } ] },
+              { "block": "table", "title": "Fields", "rows": "queryFieldDesigner", "showEmpty": true, "columns": [
+                { "label": "Subquery", "value": "{subQueryID|lookup:subquery}" }, { "label": "Name", "value": "{alias/fieldName}" },
+                { "label": "Label", "value": "{fieldLabel}" }, { "label": "Type", "value": "{dataType}" },
+                { "label": "From", "value": { "when": { "field": "isCalculated", "in": [ true, "true", 1 ] }, "then": "{formula}",
+                  "else": { "join": ".", "parts": [ "{tableID}", "{fieldName}" ] } } } ] },
+              { "block": "table", "title": "Criteria", "rows": "queryWhereItemDesigner", "columns": [
+                { "label": "Subquery", "value": "{subQueryID|lookup:subquery}" }, { "label": "Table", "value": "{tableID}" }, { "label": "Field", "value": "{fieldName}" },
+                { "label": "Condition", "value": "{compOp}" }, { "label": "Value", "value": "{rValue/toTableID}" } ] },
+              { "block": "table", "title": "Parameters", "rows": "queryParameterDesigner", "columns": [
+                { "label": "Parameter", "value": "{parameterID}" }, { "label": "Label", "value": "{parameterLabel}" }, { "label": "Type", "value": "{parameterType/dataType}" },
+                { "label": "Default", "value": "{defaultValue/initValue}" }, { "label": "When empty", "value": "{skipIfEmpty|flag:Left out:Sent empty}" } ] },
+              { "block": "table", "title": "Sort", "rows": "querySortByDesigner", "columns": [
+                { "label": "Subquery", "value": "{subQueryID|lookup:subquery}" }, { "label": "Field", "value": { "join": ".", "parts": [ "{tableID}", "{fieldName}" ] } },
+                { "label": "Order", "value": "{isDescending|flag:Descending:Ascending}" } ] },
+              { "block": "table", "title": "Joins", "rows": "queryRelationDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Join fields", "rows": "queryRelationFieldDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Group by", "rows": "queryGroupByDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Function calls", "rows": "queryFunctionCallDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Update settings", "rows": "queryUpdateSettingsDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Updatable fields", "rows": "queryUpdateFieldDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Custom actions", "rows": "queryCustomActionDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Execution settings", "rows": "queryExecuteSettingDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Controls", "rows": "queryCtrlDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Control values", "rows": "queryCtrlValuesDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Parameter bindings", "rows": "queryParameterBindingDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "References", "rows": "queryReferenceDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Value set items", "rows": "queryValueSetItemsDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "table", "title": "Field attributes", "rows": "queryFieldAttributeDesigner", "skip": [ "company", "queryID" ] },
+              { "block": "properties", "row": "dynamicQueryDesigner.0" },
+              { "block": "json", "label": "Definition" }
+            ] }
+        ],
+        "actions": [
+          { "id": "run.view", "label": "Run…", "icon": "play", "operation": "results.capture", "handler": "baq.run", "args": { "format": "view" } },
+          { "id": "export", "label": "Export .baq", "icon": "export", "done": "Exported {queryID}.baq",
+            "save": { "location": { "queryId": { "from": "item.queryID", "required": true }, "representation": "query.baq" }, "name": "{queryID}.baq" } },
+          { "id": "run.xlsx", "label": "Run and save as Excel…", "icon": "play", "operation": "results.capture", "handler": "baq.run", "args": { "format": "xlsx" } },
+          { "id": "run.csv", "label": "Run and save as CSV…", "icon": "play", "operation": "results.capture", "handler": "baq.run", "args": { "format": "csv" } },
+          { "id": "run.json", "label": "Run and save as JSON…", "icon": "play", "operation": "results.capture", "handler": "baq.run", "args": { "format": "json" } },
+          { "id": "run.jsonl", "label": "Run and save as JSON Lines…", "icon": "play", "operation": "results.capture", "handler": "baq.run", "args": { "format": "jsonl" } },
+          { "id": "compare", "label": "Compare with another BAQ…", "icon": "compare", "operation": "query.get", "handler": "baq.compare",
+            "form": { "title": "Compare {queryID} with…",
+              "note": "Compares the two definitions by meaning: row IDs, revisions, company and audit stamps are ignored, and subqueries are matched by name.",
+              "fields": [ { "name": "other", "label": "Other query ID", "required": true } ] } },
+          { "id": "copyId", "label": "Copy query ID", "icon": "copy", "copy": "{queryID}", "done": "Query ID copied" }
+        ]
+      }
+    }
+  },
+  "representations": [
+    { "representation": "definition.json", "scope": "query", "source": "BAQDesignerSvc.GetByID", "content": "baq-review/1 JSON of the designer tableset" },
+    { "representation": "query.baq", "scope": "query", "source": "BAQDesignerSvc.ExportBaq", "content": "native archive, unchanged" },
+    { "representation": "export.baq", "scope": "export capture of one query", "source": "BAQDesignerSvc.ExportBaq", "content": "native archive, unchanged" },
+    { "representation": "export.zip", "scope": "export capture of several queries", "source": "BAQDesignerSvc.ExportBaq", "content": "one .baq per exported query plus manifest.json" },
+    { "representation": "results.csv", "scope": "results capture", "source": "DynamicQuerySvc.ExecuteByID", "content": "UTF-8 CSV with a header row" },
+    { "representation": "results.jsonl", "scope": "results capture", "source": "DynamicQuerySvc.ExecuteByID", "content": "UTF-8 JSON Lines, one object per row" }
+  ],
+  "excluded": [
+    { "method": "ImportBaq", "reason": "Writes are not part of this provider. Import needs staged input, overwrite policy and lost-reply reconciliation, each separately qualified." },
+    { "method": "Update / DeleteByID", "reason": "Designing and saving queries belongs to the designer (ReBAQ or Kinetic). This provider is read-only." }
+  ]
+}

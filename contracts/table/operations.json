@@ -1,0 +1,81 @@
+{
+  "schema": "table-operations/1",
+  "provider": "FerryTable/FerryPlugin_Table",
+  "name": "Table",
+  "qualification": "Read-only provider over the Epicor in-memory BAQ engine. Runtime-qualified on 12.2; the 12.1 lane is build-only. Native authorization still applies.",
+  "operations": [
+    { "operation": "schema.describe", "effect": "read", "advertised": true },
+    {
+      "operation": "tables.list", "service": "Ice.BO.BAQDesignerSvc", "method": "GetTableList", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "pageSize", "type": "integer", "required": false },
+        { "name": "cursor", "type": "string", "required": false },
+        { "name": "prefix", "type": "string", "required": false },
+        { "name": "schema", "type": "string", "required": false }
+      ]
+    },
+    {
+      "operation": "table.describe", "service": "Ice.BO.BAQDesignerSvc", "method": "GetFieldList (else one DynamicQuerySvc.Execute with no fields and one row), GetTableIndexes; DynamicQuerySvc.Execute over Ice.ZDataTable and Ice.ZDataField", "effect": "read", "advertised": true,
+      "parameters": [ { "name": "table", "type": "string", "required": true } ]
+    },
+    {
+      "operation": "rows.query", "service": "Ice.BO.DynamicQuerySvc", "method": "Execute", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "table", "type": "string", "required": true },
+        { "name": "fields", "type": "string[]", "required": false },
+        { "name": "where", "type": "{field,op,value,set}[]", "required": false },
+        { "name": "orderBy", "type": "{field,direction}[]", "required": false },
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "cursor", "type": "string", "required": false },
+        { "name": "withTotal", "type": "boolean", "required": false }
+      ]
+    },
+    {
+      "operation": "rows.capture", "service": "Ice.BO.DynamicQuerySvc", "method": "Execute", "effect": "ownedState", "advertised": true,
+      "parameters": [
+        { "name": "captureId", "type": "string", "required": true },
+        { "name": "table", "type": "string", "required": true },
+        { "name": "fields", "type": "string[]", "required": false },
+        { "name": "where", "type": "{field,op,value,set}[]", "required": false },
+        { "name": "orderBy", "type": "{field,direction}[]", "required": false },
+        { "name": "format", "type": "string", "required": true, "enum": [ "csv", "jsonl" ] },
+        { "name": "pageSize", "type": "integer", "required": true }
+      ]
+    },
+    { "operation": "capture.status", "effect": "read", "advertised": true, "parameters": [ { "name": "captureId", "type": "string", "required": true } ] },
+    { "operation": "capture.close", "effect": "ownedState", "advertised": true, "parameters": [ { "name": "captureId", "type": "string", "required": true } ] },
+    { "operation": "list", "effect": "read", "advertised": true },
+    { "operation": "stat", "effect": "read", "advertised": true },
+    { "operation": "read.begin", "effect": "ownedState", "advertised": true },
+    { "operation": "read.status", "effect": "read", "advertised": true },
+    { "operation": "read", "effect": "read", "advertised": true },
+    { "operation": "read.acquire", "effect": "read", "advertised": true },
+    { "operation": "read.close", "effect": "ownedState", "advertised": true }
+  ],
+  "operators": [
+    { "op": "eq", "compOp": "=", "valueCount": "1", "types": "all except binary" },
+    { "op": "ne", "compOp": "<>", "valueCount": "1", "types": "all except binary" },
+    { "op": "lt", "compOp": "<", "valueCount": "1", "types": "string, number, date, datetime, guid" },
+    { "op": "le", "compOp": "<=", "valueCount": "1", "types": "string, number, date, datetime, guid" },
+    { "op": "gt", "compOp": ">", "valueCount": "1", "types": "string, number, date, datetime, guid" },
+    { "op": "ge", "compOp": ">=", "valueCount": "1", "types": "string, number, date, datetime, guid" },
+    { "op": "between", "compOp": ">= and <=", "valueCount": "2 (set rows: low then high)", "types": "string, number, date, datetime, guid" },
+    { "op": "startsWith", "compOp": "LIKE 'v%'", "valueCount": "1", "types": "string; Ferry escapes % _ [" },
+    { "op": "contains", "compOp": "LIKE '%v%'", "valueCount": "1", "types": "string; Ferry escapes % _ [" },
+    { "op": "endsWith", "compOp": "LIKE '%v'", "valueCount": "1", "types": "string; Ferry escapes % _ [" },
+    { "op": "like", "compOp": "LIKE", "valueCount": "1", "types": "string; the caller's % and _ are wildcards" },
+    { "op": "in", "compOp": "OR group of =", "valueCount": "1 or more (set rows)", "types": "all except binary" },
+    { "op": "notIn", "compOp": "AND group of <>", "valueCount": "1 or more (set rows)", "types": "all except binary" },
+    { "op": "isNull", "compOp": "ISNULL", "valueCount": "0", "types": "all" },
+    { "op": "notNull", "compOp": "ISNULL with Neg", "valueCount": "0", "types": "all" }
+  ],
+  "representations": [
+    { "representation": "results.csv", "scope": "rows capture", "source": "DynamicQuerySvc.Execute", "content": "UTF-8 CSV with a header row" },
+    { "representation": "results.jsonl", "scope": "rows capture", "source": "DynamicQuerySvc.Execute", "content": "UTF-8 JSON Lines, one object per row" }
+  ],
+  "excluded": [
+    { "method": "Db / EF / generated SQL / DbContext.Find", "reason": "The generic table provider uses the Epicor in-memory BAQ engine only. Tables BAQ cannot reach belong to specialized providers." },
+    { "method": "IN with a constant list", "reason": "On 12.2, DynamicQuerySvc.Execute answers 'Bad SQL statement.' for constant IN lists, so Ferry builds an OR group." },
+    { "method": "Writes, joins, calculated fields, aggregates", "reason": "Not part of this provider. Use a BAQ (Baq provider) or a specialized provider." }
+  ]
+}

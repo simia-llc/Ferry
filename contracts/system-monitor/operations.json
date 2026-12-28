@@ -1,0 +1,245 @@
+{
+  "schema": "system-monitor-operations/1",
+  "provider": "FerrySystemMonitor/FerryPlugin_SystemMonitor",
+  "name": "SystemMonitor",
+  "scope": "The authenticated caller's own tasks, report outputs and scheduled tasks in the current company by default. A security manager (the caller's own UserFile.SecurityMgr) may select another user (userId) or every user in the company (allUsers), and may act on another user's task, schedule or output by its exact identity.",
+  "qualification": "Runtime-qualified on 12.2 as the library owner; other lanes are build-only. Physical printing to a server printer is not verified. Task, schedule and report times are UTC.",
+  "operations": [
+    { "operation": "schema.describe", "effect": "read", "advertised": true },
+    {
+      "operation": "changes.check", "service": "Ice.BO.SysMonitorTasksSvc + Ice.BO.ReportMonitorSvc", "method": "GetRows", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "taskRevision", "type": "string", "required": false },
+        { "name": "reportRevision", "type": "string", "required": false },
+        { "name": "userId", "type": "string", "required": false },
+        { "name": "allUsers", "type": "boolean", "required": false }
+      ]
+    },
+    {
+      "operation": "tasks.list", "service": "Ice.BO.SysMonitorTasksSvc", "method": "GetRows", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "state", "type": "string", "required": true, "enum": [ "active", "history", "all" ] },
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "cursor", "type": "string", "required": false },
+        { "name": "from", "type": "string", "required": false },
+        { "name": "to", "type": "string", "required": false },
+        { "name": "status", "type": "string", "required": false },
+        { "name": "taskType", "type": "string", "required": false },
+        { "name": "userId", "type": "string", "required": false },
+        { "name": "allUsers", "type": "boolean", "required": false }
+      ]
+    },
+    {
+      "operation": "task.get", "service": "Ice.BO.SysMonitorTasksSvc + Ice.BO.SysTaskLogSvc", "method": "GetRows", "effect": "read", "advertised": true,
+      "parameters": [ { "name": "sysTaskNum", "type": "string", "required": true } ]
+    },
+    {
+      "operation": "task.log", "service": "Ice.BO.SysTaskLogSvc", "method": "GetRows", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "sysTaskNum", "type": "string", "required": true },
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "afterEntry", "type": "integer", "required": false },
+        { "name": "errorsOnly", "type": "boolean", "required": false }
+      ]
+    },
+    {
+      "operation": "task.cancel", "service": "Ice.BO.SysMonitorSvc", "method": "CancelTask", "effect": "nativeMutation", "advertised": true,
+      "parameters": [
+        { "name": "sysTaskNum", "type": "string", "required": true },
+        { "name": "expectedRevision", "type": "string", "required": true }
+      ]
+    },
+    {
+      "operation": "schedules.list", "service": "Ice.BO.SysMonitorSvc", "method": "GetScheduledTasks", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "userId", "type": "string", "required": false },
+        { "name": "allUsers", "type": "boolean", "required": false }
+      ]
+    },
+    {
+      "operation": "schedule.remove", "service": "Ice.BO.SysMonitorSvc", "method": "UpdateSysMonitorSched", "effect": "nativeMutation", "advertised": true,
+      "parameters": [
+        { "name": "agentId", "type": "string", "required": true },
+        { "name": "agentSchedNum", "type": "string", "required": true },
+        { "name": "agentTaskNum", "type": "integer", "required": true },
+        { "name": "expectedRevision", "type": "string", "required": true },
+        { "name": "userId", "type": "string", "required": false }
+      ]
+    },
+    {
+      "operation": "reports.parameters", "service": "Ice.BO.DynamicReportSvc + Ice.RPT.BAQReportSvc", "method": "GetByID + GetNewBAQReportParam", "effect": "read", "advertised": true,
+      "parameters": [ { "name": "reportId", "type": "string", "required": true } ]
+    },
+    {
+      "operation": "reports.submit", "service": "Ice.RPT.BAQReportSvc", "method": "SubmitToAgent", "effect": "execution", "advertised": true,
+      "parameters": [
+        { "name": "submissionId", "type": "string", "required": true },
+        { "name": "reportId", "type": "string", "required": true },
+        { "name": "action", "type": "string", "required": false, "enum": [ "generate", "print" ] },
+        { "name": "format", "type": "string", "required": false, "enum": [ "PDF", "Excel", "Word", "CSV", "XML" ] },
+        { "name": "styleNum", "type": "integer", "required": false },
+        { "name": "title", "type": "string", "required": false },
+        { "name": "archiveCode", "type": "integer", "required": false },
+        { "name": "options", "type": "{seq,value}[]", "required": false },
+        { "name": "printer", "type": "{printerId,copies?}", "required": false }
+      ]
+    },
+    {
+      "operation": "reports.status", "effect": "read", "advertised": true,
+      "parameters": [ { "name": "submissionId", "type": "string", "required": true } ]
+    },
+    {
+      "operation": "reports.close", "effect": "ownedState", "advertised": true,
+      "parameters": [ { "name": "submissionId", "type": "string", "required": true } ]
+    },
+    {
+      "operation": "printers.list", "service": "Ice.BO.SysPrinterSvc", "method": "GetList", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "cursor", "type": "string", "required": false }
+      ]
+    },
+    { "operation": "list", "service": "Ice.BO.ReportMonitorSvc", "method": "GetRows", "effect": "read", "advertised": true },
+    { "operation": "stat", "service": "Ice.BO.ReportMonitorSvc", "method": "GetRows (exact SysRowID)", "effect": "read", "advertised": true },
+    { "operation": "delete", "service": "Ice.BO.ReportMonitorSvc", "method": "DeleteByID", "effect": "nativeMutation", "advertised": true },
+    { "operation": "read.begin", "service": "Ice.BO.ReportMonitorSvc", "method": "GetReportBytes", "effect": "ownedState", "advertised": true },
+    { "operation": "read.status", "effect": "read", "advertised": true },
+    { "operation": "read", "effect": "read", "advertised": true },
+    { "operation": "read.acquire", "effect": "read", "advertised": true },
+    { "operation": "read.close", "effect": "ownedState", "advertised": true }
+  ],
+  "browse": {
+    "version": 1,
+    "places": [
+      { "id": "monitor", "title": "System monitor", "icon": "schedule", "folder": "home", "category": "Monitoring",
+        "description": "Epicor background work: running tasks, task history, scheduled tasks and report outputs.",
+        "page": "sysmon.board" }
+    ],
+    "folders": {
+      "home": {
+        "about": "A task opens as a folder of its log entries and the report outputs it produced.",
+        "entries": [
+          { "title": "Running tasks", "description": "Tasks running or waiting now", "folder": "running" },
+          { "title": "Task history", "description": "Finished tasks, one folder per day", "folder": "history" },
+          { "title": "Scheduled tasks", "description": "Recurring tasks and their next run", "folder": "schedules" },
+          { "title": "Report outputs", "description": "Reports you ran, newest first", "location": {} },
+          { "title": "Everyone", "description": "Every user's tasks, schedules and outputs in this company (security manager)", "folder": "everyone",
+            "scope": { "allUsers": true }, "when": { "probe": "changes.check", "args": { "allUsers": true } } }
+        ]
+      },
+      "everyone": {
+        "about": "Every user's work in this company. Epicor allows this because you are a security manager.",
+        "entries": [
+          { "title": "Running tasks", "description": "Tasks running or waiting now", "folder": "running" },
+          { "title": "Task history", "description": "Finished tasks, one folder per day", "folder": "history" },
+          { "title": "Scheduled tasks", "description": "Recurring tasks and their next run", "folder": "schedules" },
+          { "title": "Report outputs", "description": "Reports, newest first", "location": {} }
+        ]
+      },
+      "running": {
+        "about": "Tasks running or waiting now. Open one for its log and outputs; a running task can be canceled.",
+        "list": { "operation": "tasks.list", "args": { "state": "active", "allUsers": { "from": "scope.allUsers" } }, "rows": "tasks", "pages": "all", "item": "task" }
+      },
+      "history": {
+        "about": "Finished tasks, one folder per day, newest first. Older days are under \"Earlier\".",
+        "days": { "operation": "tasks.list", "args": { "state": "history", "allUsers": { "from": "scope.allUsers" } }, "rows": "tasks", "field": "startedOn",
+          "fromArg": "from", "toArg": "to", "item": "task", "earlier": "Earlier" }
+      },
+      "schedules": {
+        "about": "Recurring tasks, soonest next run first. Removing one stops its future runs.",
+        "list": { "operation": "schedules.list", "args": { "allUsers": { "from": "scope.allUsers" } }, "rows": "schedules", "item": "schedule" }
+      },
+      "taskLog": {
+        "list": { "operation": "task.log", "args": { "sysTaskNum": { "from": "item.sysTaskNum" } }, "rows": "entries", "pages": "all", "order": "reverse", "item": "logEntry" },
+        "links": [ { "title": "Report outputs", "description": "What this task produced", "location": { "sysTaskNum": { "from": "item.sysTaskNum" } } } ]
+      }
+    },
+    "items": {
+      "task": {
+        "key": [ "sysTaskNum" ], "title": "{startedOn|time} {description|trimDash}", "fallbackTitle": "Task {sysTaskNum}",
+        "description": "{submitUser} · {recordedDurationMs|durationMs} · {activity}",
+        "type": "{status}", "time": "startedOn", "status": "status", "opens": "taskLog",
+        "preview": [
+          { "block": "header", "icon": "log", "title": "{startedOn|time} {description|trimDash}", "subtitle": "{submitUser} · {recordedDurationMs|durationMs}" },
+          { "block": "facts", "fields": [
+            { "field": "status", "label": "Status", "format": "status" },
+            { "field": "sysTaskNum", "label": "Task #" },
+            { "field": "startedOn", "label": "Started", "format": "datetime" },
+            { "field": "endedOn", "label": "Ended", "format": "datetime" },
+            { "field": "recordedDurationMs", "label": "Took", "format": "durationMs" },
+            { "field": "submitUser", "label": "User" },
+            { "field": "taskType", "label": "Type" },
+            { "field": "runProcedure", "label": "Program" },
+            { "field": "agentId", "label": "Agent" },
+            { "field": "activity", "label": "Activity" },
+            { "field": "progressPercent", "label": "Progress", "format": "percent" } ] },
+          { "block": "text", "field": "note", "label": "Note" },
+          { "block": "live", "when": { "field": "outcome", "in": [ "failed", "completedWithErrors" ] },
+            "read": { "operation": "task.get", "args": { "sysTaskNum": { "from": "item.sysTaskNum" } } },
+            "show": { "block": "text", "field": "failure.message", "label": "Why it failed", "empty": "Epicor recorded no reason." } },
+          { "block": "properties", "skip": [ "note" ] }
+        ],
+        "actions": [
+          { "id": "cancel", "label": "Cancel task", "icon": "close", "when": { "field": "history", "in": [ false ] }, "operation": "task.cancel",
+            "fresh": { "operation": "task.get", "args": { "sysTaskNum": { "from": "item.sysTaskNum" } }, "row": "task" },
+            "args": { "sysTaskNum": { "from": "item.sysTaskNum", "required": true }, "expectedRevision": { "from": "item.revision", "required": true } },
+            "confirm": { "title": "Cancel task {sysTaskNum}?", "message": "Epicor asks the task to stop; it may finish first." },
+            "done": "Cancel requested for task {sysTaskNum}.", "refresh": "parent" }
+        ]
+      },
+      "schedule": {
+        "key": [ "agentId", "agentSchedNum", "agentTaskNum" ], "title": "{description|trimDash}", "fallbackTitle": "Schedule {agentSchedNum}",
+        "description": "next {nextRunOn|datetime} · {submitUser}", "type": "{scheduleDescription}", "time": "nextRunOn",
+        "preview": [
+          { "block": "facts", "fields": [
+            { "field": "description", "label": "Task" },
+            { "field": "scheduleDescription", "label": "Schedule" },
+            { "field": "nextRunOn", "label": "Next run", "format": "datetime" },
+            { "field": "submittedOn", "label": "Submitted", "format": "datetime" },
+            { "field": "submitUser", "label": "User" },
+            { "field": "agentId", "label": "Agent" },
+            { "field": "taskType", "label": "Type" } ] },
+          { "block": "text", "field": "note", "label": "Note" },
+          { "block": "properties", "skip": [ "note" ] }
+        ],
+        "actions": [
+          { "id": "remove", "label": "Remove schedule", "icon": "trash", "operation": "schedule.remove",
+            "args": { "agentId": { "from": "item.agentId", "required": true }, "agentSchedNum": { "from": "item.agentSchedNum", "required": true },
+              "agentTaskNum": { "from": "item.agentTaskNum", "as": "integer", "required": true },
+              "expectedRevision": { "from": "item.revision", "required": true }, "userId": { "from": "item.submitUser", "when": "scope.allUsers" } },
+            "confirm": { "title": "Remove \"{description}\"?", "message": "It stops running ({scheduleDescription}). A run already started continues. This can't be undone from Browser." },
+            "done": "{description} removed.", "refresh": "parent" }
+        ]
+      },
+      "logEntry": {
+        "key": [ "entryNum" ], "title": "{enteredOn|time} {message|firstLine}", "description": "entry {entryNum}", "type": "{messageType}", "time": "enteredOn",
+        "status": "isError",
+        "preview": [
+          { "block": "header", "icon": "log", "title": "Entry {entryNum}", "subtitle": "{messageType} · {enteredOn|datetime}" },
+          { "block": "text", "field": "message", "label": "Message" },
+          { "block": "properties", "skip": [ "message" ] }
+        ]
+      }
+    }
+  },
+  "outcomes": [
+    { "outcome": "running", "nativeStatus": "ACTIVE", "meaning": "The agent is running the task." },
+    { "outcome": "pending", "nativeStatus": "PENDING", "meaning": "Queued and not yet started." },
+    { "outcome": "completed", "nativeStatus": "COMPLETE", "meaning": "Finished without a recorded error." },
+    { "outcome": "completedWithErrors", "nativeStatus": "COMPLETE W/ERRORS", "meaning": "Finished, but the task recorded errors." },
+    { "outcome": "failed", "nativeStatus": "ERROR", "meaning": "Ended in an error. The reason may be only in the task log." },
+    { "outcome": "cancelled", "nativeStatus": "CANCELLED", "meaning": "Ended by a cancel request." },
+    { "outcome": "unknown", "nativeStatus": "(any other text)", "meaning": "A status Ferry does not recognize. The native text is always returned unchanged." }
+  ],
+  "excluded": [
+    { "method": "GetMonitorDataKeepIdleTime", "reason": "Returns every report, task and log row in one unpaged aggregate payload on every poll. Ferry uses paged, filtered reads and an exact one-row change check instead." },
+    { "method": "CheckForTaskUpdatesKeepIdleTime", "reason": "Filters reports by workstation string and may return false positives. changes.check filters by user and compares exact revisions." },
+    { "method": "GetTaskHistory / GetReports / GetTReports", "reason": "Whole-window reads with no paging; a blank user argument widens them to every user without a scope check." },
+    { "method": "UpdateSysMonitorDS", "reason": "Report claim-by-update (AutoAction/LastAction) is the Classic auto-print protocol for a client workstation. Ferry offers server printing through reports.submit instead." },
+    { "method": "SysAgentSvc reads", "reason": "SysAgent rows carry the agent's run-as user and encrypted password. Schedules are read through GetScheduledTasks, which has no credentials." },
+    { "method": "RDD-based report services (Erp.Rpt.*, other Ice.Rpt.*)", "reason": "Each needs its own compile-time service reference; running them by name would need reflection. BAQ reports run through the one generic service." },
+    { "method": "Client printing, e-mail and fax delivery", "reason": "Client printing needs a local Edge Agent; e-mail and fax carry recipients and need their own consent and validation." },
+    { "method": "Scheduled (recurring) submission", "reason": "Not offered: it needs schedule selection and SysAgentTask reconciliation. Submissions run once, now." },
+    { "method": "Agent administration (start, stop, purge, RetryTask)", "reason": "System-wide administration, not task monitoring. Not part of this provider." }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "schema": "ferry-release-pins/1",
+  "release": "1.0.1",
+  "lanes": [
+    {
+      "lane": "epicor-11.3.200-ef6",
+      "version": "4.3.200",
+      "libraries": {
+        "Ferry": {
+          "sha256": "ac3bff9e634cb244c1a6ba78bcb79d9f2bee4d32d07c34e89af968dcdffb5237",
+          "references": [
+            "CallLib"
+          ]
+        },
+        "FerryAttachments": {
+          "sha256": "47d9bd57aa691bce247b4280b2d0bb437b853baf1515785005b9db73e32e1114",
+          "references": []
+        },
+        "FerryBOExport": {
+          "sha256": "9612476e27022924fa572b57d45e9c89ee0c570e95228377ffecff5e6fe4c6ee",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryBaq": {
+          "sha256": "1edc39311efbf59030dfb872ba1e200ed899531a279f4884445f180a939ac35b",
+          "references": []
+        },
+        "FerryBpm": {
+          "sha256": "6f753162fcfbece3179521c37180b92e832d2d296bcf1a6185d70a9220a1403d",
+          "references": []
+        },
+        "FerryClient": {
+          "sha256": "4b5d854d5f346365762f1c21457e345aaca6ec5f46d5e89266ddcf73543a7817",
+          "references": []
+        },
+        "FerryCustomizationStore": {
+          "sha256": "4f13ba8177b28164df68c6852d17179e5a3a2f947b293d677ed38df1a0affbea",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryDbExport": {
+          "sha256": "41c12fbdf77a65fede916a0a590615d1fda4c070bf6facf24c13c53f0cea9455",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryEfx": {
+          "sha256": "4e20d1106841ad373a3354b699bb0df2ffebe2b593433ee3143cf927a11a4a73",
+          "references": []
+        },
+        "FerryFileTransfer": {
+          "sha256": "616fa9cf5e586efb792614f77f2ceb222240f741f46af0ef77d9b796f5fb5d4a",
+          "references": [
+            "Ferry"
+          ]
+        },
+        "FerryLogs": {
+          "sha256": "9eee7c77d7f7645a91ac8af26b8ffe745bc0b361cab41e1920316c872359508a",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryPostingLogs": {
+          "sha256": "f386767a0b6ddce10cee4ba4567fcbfd5da6c222e2942572422757992e088436",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryReportStore": {
+          "sha256": "aaa88df57886b71c516fbe8575098e39492d1899e49bd34fbdd4fd2d15958c49",
+          "references": []
+        },
+        "FerryReports": {
+          "sha256": "6501f188486ba28410e6aba0570ddd5810caee1c47cc44afdd366078f31f3e63",
+          "references": []
+        },
+        "FerrySandbox": {
+          "sha256": "f08a5aab4f9c879c9a82df139153868b9b112135f5b40e47c8e4c66eb19ee65b",
+          "references": [
+            "Silica"
+          ]
+        },
+        "FerryServerReferences": {
+          "sha256": "689f52d27f33ba74b2eb5d8527dcd35907520f9eefbadddd68cd420f3ec548b1",
+          "references": []
+        },
+        "FerrySsrs": {
+          "sha256": "9fd422bec6b733ea9a7accfda4b1036e267bfe76a1a6cbada8800c0f54afc5cf",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryStorage": {
+          "sha256": "71408559fa3b255ce093edb26c491ea9f7ffc5ffbd954c443db435dc3cd482af",
+          "references": []
+        },
+        "FerrySystemMonitor": {
+          "sha256": "e03cfa593b8d2c741b3c41474911ec676461f16c9cbbb9db5d56ce4918785e1c",
+          "references": []
+        },
+        "FerryTable": {
+          "sha256": "8c8f3b84f04ac856bf6bfd3f184c3cb76ca6e40aa0970882d9b1da13ce42fb30",
+          "references": []
+        },
+        "FerryWindowsEvents": {
+          "sha256": "dbd9427f41e0f8e6ea118d28359149db5087976425c47e06450f122aa5d15ac0",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryZip": {
+          "sha256": "6b5b80c22d87ea41ed38b206361bd1d628f641844e2d55f4dd3fd47100849fd9",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        }
+      }
+    },
+    {
+      "lane": "epicor-12.1-ef6",
+      "version": "5.1.100",
+      "libraries": {
+        "Ferry": {
+          "sha256": "8bc04542b1536e649084482f4b74f1da8221d04033a4b5c0d11456918735ebaa",
+          "references": [
+            "CallLib"
+          ]
+        },
+        "FerryAttachments": {
+          "sha256": "3df18591271a84968904bfd2b02ae1ef1cf913254a1d522ecc3906932d207e4c",
+          "references": []
+        },
+        "FerryBOExport": {
+          "sha256": "32d9c280ce53d9a6bf47ead165bf919252f08a2131eadd180e2ea5d2bfbbe56b",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryBaq": {
+          "sha256": "d24cd42ad5b12b0e05f49de9128380d78b5deab15bcb8ce18b2131887f1076eb",
+          "references": []
+        },
+        "FerryBpm": {
+          "sha256": "003a8264f440898435cf9aef97da2307d83af084f0929975548e9893c803b6a3",
+          "references": []
+        },
+        "FerryClient": {
+          "sha256": "42136d36b0a84376d06144cd2e04fcf4c471c1579bff63f5f8e4bb880d53cd94",
+          "references": []
+        },
+        "FerryCustomizationStore": {
+          "sha256": "52db2171c2fe6c8b0b6ca2fc8434dd873a9c7cd91de04f7af62ae820cd98e52d",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryDbExport": {
+          "sha256": "46074e0ae48e12a0e597db0a4754180c0907e1d3e5d78a0b0c23cbb6816a15e8",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryEfx": {
+          "sha256": "f0b6ec96d8cae58fa2ac52af65025c4a6b9363fd97f9cc7a62d66892a76e272a",
+          "references": []
+        },
+        "FerryFileTransfer": {
+          "sha256": "f30d2cbd2736469022c5d5880fb474a5d5d0e1b45d6df712fad6d563af0e5ba2",
+          "references": [
+            "Ferry"
+          ]
+        },
+        "FerryLogs": {
+          "sha256": "fb53943d164b0b8e1dd8b04b0476e043d74b0d8256e37efeb8c37d9b5902ed9c",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryPostingLogs": {
+          "sha256": "b0330e1f5e06f5a6f8c41b8cec1323a0b3db457a3fe725186ffe6a717aec5cb4",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryReportStore": {
+          "sha256": "2da5383259835e53aeddaf8645ad268ac7c8d069b517cf9af1b2b652ae41b6f5",
+          "references": []
+        },
+        "FerryReports": {
+          "sha256": "39ba33dafeb67786eb87d5bcad71fff04f5b4d7487a459720f56136227c9733d",
+          "references": []
+        },
+        "FerrySandbox": {
+          "sha256": "3626d9c7b0a17f736f506dd484588e60e1b33611f9c95f3415e3a83b58a8e45d",
+          "references": [
+            "Silica"
+          ]
+        },
+        "FerryServerReferences": {
+          "sha256": "32b4a348b0065aaa7bc2fe61e754e648c81b6c683cc68445c16e2952a38febee",
+          "references": []
+        },
+        "FerrySsrs": {
+          "sha256": "ed7252ef716d6f43f3437009605ae23af382b4bcd72e7202e912ad9583fabf4e",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryStorage": {
+          "sha256": "4f92a3f1e782be75f9fc9eaa54726a25359910ecdad2a27fca6a21cdc930a6c7",
+          "references": []
+        },
+        "FerrySystemMonitor": {
+          "sha256": "20cabae244c765d0c7e18fc67338a9c3e121968b7b26fe243235d726020e6488",
+          "references": []
+        },
+        "FerryTable": {
+          "sha256": "9431dfe5e40f4b6704bf62a47520a35f71902f32748fbdb57a112e46c2a3a461",
+          "references": []
+        },
+        "FerryWindowsEvents": {
+          "sha256": "6d922291c0570a56ea831b6f14b5478ab8242ec63b71d87540256fae8c5e74bc",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryZip": {
+          "sha256": "0b2ef9545468209a41e45554f855a57fe733f440fc6bcd3102945e9ee16e13cf",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        }
+      }
+    },
+    {
+      "lane": "epicor-12.2-efcore",
+      "version": "5.2.100",
+      "libraries": {
+        "Ferry": {
+          "sha256": "04e438ccc8b10de0579ba2fc4d19d3a0e809aa669668c65d25f03eb3886f6e0c",
+          "references": [
+            "CallLib"
+          ]
+        },
+        "FerryAttachments": {
+          "sha256": "dd85a9aecb2f43dbedd2af7846194870ecd7add505c1a3c67c80f69af1405ef7",
+          "references": []
+        },
+        "FerryBOExport": {
+          "sha256": "78886e46f86aab91e8f78804ba55caeb1bf6605f3d85e68c20727ebc1f34ea4f",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryBaq": {
+          "sha256": "029100ebeb162ec02e923d775a473238124890d41084edc8bfa75e2a994dc9f8",
+          "references": []
+        },
+        "FerryBpm": {
+          "sha256": "7831aa1f0af883052ba9e068fc6b204646cdada572babea5e6fd215d208053c6",
+          "references": []
+        },
+        "FerryClient": {
+          "sha256": "f914d662180551d777ae4ed32d4fc543cefeabed36e9e3030a7be5523ec1401a",
+          "references": []
+        },
+        "FerryCustomizationStore": {
+          "sha256": "83f3c4be7f03cb2ed34587a76f65fa1e3cea34222e6b0a75429793e4e20f5c76",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryDbExport": {
+          "sha256": "8ffe2cec3168986622882ea349ae8d0b3ec964e8536fa9f9d64613ee8b17ce84",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryEfx": {
+          "sha256": "b29416b2a08deea06bfccbb1bf149c9e8f1943f65ceb3664aa1e21118f003584",
+          "references": []
+        },
+        "FerryFileTransfer": {
+          "sha256": "3fe538340a535f4f61022a6613117ad8da2491f66515de0f2da0cde7c6bbc784",
+          "references": [
+            "Ferry"
+          ]
+        },
+        "FerryLogs": {
+          "sha256": "c497858e6035d9a920e73999c4051aabeafa611dbf736034b08414074de4dc47",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryPostingLogs": {
+          "sha256": "297ee03d84c5419400526429ac566ed4900130a3bf0a719e1679aa71ce029ed9",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryReportStore": {
+          "sha256": "d19429d5956bdc5051d3def39a77fe97c900a621c04e7d2b46fae4945ffb2144",
+          "references": []
+        },
+        "FerryReports": {
+          "sha256": "d139f3a6846a3c6d9699f69dda677306baf78a40c34e037861b246efa003dd94",
+          "references": []
+        },
+        "FerrySandbox": {
+          "sha256": "bf59c83609c17087b263e4dffba2b7f0d11b05ab2659f06512406c8c1955fc52",
+          "references": [
+            "Silica"
+          ]
+        },
+        "FerryServerReferences": {
+          "sha256": "4286e331c730a63d0051286e7563c40309c45bae052b94368d5062348c100177",
+          "references": []
+        },
+        "FerrySsrs": {
+          "sha256": "5380639dca93f4bcaaf961e59138bb0c379de84bc51ed872ed7e08a8ad866b68",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryStorage": {
+          "sha256": "f97751368c896e43092bf871b871b9a9a78d07bdfe1c0c3f6136b36a1c219fc6",
+          "references": []
+        },
+        "FerrySystemMonitor": {
+          "sha256": "dfa741973aba32ec195c5bbb3be2591cb35a9322e0548694828d3afd90892163",
+          "references": []
+        },
+        "FerryTable": {
+          "sha256": "fccf296e3b31952d612ba9c2869be7529370829fa8665934042bb16da5e20104",
+          "references": []
+        },
+        "FerryWindowsEvents": {
+          "sha256": "6611aeafa442fee570e4c6677085901357a7b423ac29f739079bf94598af9c2d",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        },
+        "FerryZip": {
+          "sha256": "239fa1de69b6c612aba57388fb7dd217f4dd8c50daa37909dd2e5c4098f8c51e",
+          "references": [
+            "Ferry",
+            "Silica"
+          ]
+        }
+      }
+    }
+  ]
+}

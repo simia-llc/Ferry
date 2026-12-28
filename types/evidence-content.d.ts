@@ -1,0 +1,12 @@
+import type { NativeRecord, Evidence, EvidenceArtifact } from './core.js';
+export function canonicalEvidence(value: unknown): string;
+export function evidenceIdentity(source: NativeRecord): string;
+export function createEvidenceArtifact(options: { document: unknown; fileName?: string }): EvidenceArtifact;
+export const importHar: Evidence['importHar'];
+export const importEventXml: Evidence['importEventXml'];
+export const normalizeTaskParameters: Evidence['normalizeTaskParameters'];
+export const materializeEvidenceDataset: Evidence['dataset'];
+export const compareEvidence: Evidence['compare'];
+export const transformEvidence: Evidence['transform'];
+export const exportEvidenceCsv: Evidence['csv'];
+export const prepareEvidenceBundle: Evidence['prepareBundle'];

@@ -1,0 +1,163 @@
+{
+  "schema": "attachments-operations/1",
+  "provider": "FerryAttachments/FerryPlugin_Attachments",
+  "name": "Attachments",
+  "qualification": "Read-only provider. Runtime-tested on Kinetic 2026.100. On Kinetic 2024.2, compile, discovery and read-only smoke checks pass. Kinetic 2025.2 is not runtime-tested. Native authorization still applies.",
+  "operations": [
+    { "operation": "schema.describe", "effect": "read", "advertised": true },
+    { "operation": "docTypes.list", "service": "Ice.BO.DocTypeSvc", "method": "GetList", "effect": "read", "advertised": true },
+    {
+      "operation": "attachments.list", "service": "Ice.BO.AttachmentSvc", "method": "GetRows", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "cursor", "type": "string", "required": false },
+        { "name": "relatedToSchemaName", "type": "string", "required": false },
+        { "name": "relatedToFile", "type": "string", "required": false },
+        { "name": "foreignSysRowId", "type": "string", "required": false },
+        { "name": "key1", "type": "string", "required": false },
+        { "name": "key2", "type": "string", "required": false },
+        { "name": "key3", "type": "string", "required": false },
+        { "name": "key4", "type": "string", "required": false },
+        { "name": "key5", "type": "string", "required": false },
+        { "name": "key6", "type": "string", "required": false },
+        { "name": "xFileRefNum", "type": "integer", "required": false }
+      ]
+    },
+    { "operation": "attachments.tables", "service": "Ice.BO.AttachmentSvc", "method": "GetRows", "effect": "read", "advertised": true },
+    {
+      "operation": "attachments.records", "service": "Ice.BO.AttachmentSvc", "method": "GetRows", "effect": "read", "advertised": true,
+      "parameters": [
+        { "name": "relatedToFile", "type": "string", "required": true },
+        { "name": "relatedToSchemaName", "type": "string", "required": false },
+        { "name": "pageSize", "type": "integer", "required": true },
+        { "name": "cursor", "type": "string", "required": false }
+      ]
+    },
+    {
+      "operation": "files.check", "service": "Ice.BO.AttachmentSvc", "method": "FileExistsOnDocumentStorage", "effect": "read", "advertised": true,
+      "parameters": [ { "name": "xFileRefNums", "type": "integer[]", "required": true } ]
+    },
+    {
+      "operation": "files.capture", "service": "Ice.BO.AttachmentSvc", "method": "DownloadFileFromDocumentStorage", "effect": "ownedState", "advertised": true,
+      "parameters": [
+        { "name": "captureId", "type": "string", "required": true },
+        { "name": "xFileRefNums", "type": "integer[]", "required": true }
+      ]
+    },
+    { "operation": "capture.status", "effect": "read", "advertised": true, "parameters": [ { "name": "captureId", "type": "string", "required": true } ] },
+    { "operation": "capture.close", "effect": "ownedState", "advertised": true, "parameters": [ { "name": "captureId", "type": "string", "required": true } ] },
+    { "operation": "list", "effect": "read", "advertised": true },
+    { "operation": "stat", "effect": "read", "advertised": true },
+    { "operation": "read.begin", "effect": "ownedState", "advertised": true },
+    { "operation": "read.status", "effect": "read", "advertised": true },
+    { "operation": "read", "effect": "read", "advertised": true },
+    { "operation": "read.acquire", "effect": "read", "advertised": true },
+    { "operation": "read.close", "effect": "ownedState", "advertised": true }
+  ],
+  "browse": {
+    "version": 2,
+    "places": [
+      { "id": "attachments", "title": "Attachments", "icon": "paperclip", "folder": "home", "category": "Development", "order": 6, "description": "Files attached to Epicor records" }
+    ],
+    "folders": {
+      "home": {
+        "about": [
+          "Files attached to Epicor records: drawings on a job, certificates on a purchase order, documents on a vendor.",
+          "Pick a table to see its records that have attachments, or use “Find attachments…” to open one record. Records you open stay listed here. Attachments are read-only here: nothing is attached, replaced or deleted."
+        ],
+        "list": { "operation": "attachments.tables", "rows": "tables", "item": "table", "first": true },
+        "entries": [
+          { "title": "Recently opened", "description": "Records you opened here", "folder": "recent", "when": { "handler": "attachments.hasRecent" } },
+          { "title": "Document types", "description": "Where each kind of attachment is stored", "folder": "docTypes" }
+        ],
+        "actions": [
+          { "id": "find", "label": "Find attachments…", "icon": "search", "operation": "attachments.list", "handler": "attachments.find",
+            "form": { "title": "Find a record’s attachments",
+              "note": "The table is an Epicor table (JobHead, POHeader, Vendor, Part…). Give the record’s keys in order; a table alone opens its records, 100 at a time.",
+              "fields": [
+                { "name": "relatedToFile", "label": "Table", "required": true },
+                { "name": "key1", "label": "Key 1" }, { "name": "key2", "label": "Key 2" }, { "name": "key3", "label": "Key 3" },
+                { "name": "key4", "label": "Key 4", "help": "Rarely needed" }, { "name": "key5", "label": "Key 5", "help": "Rarely needed" },
+                { "name": "key6", "label": "Key 6", "help": "Rarely needed" } ] } }
+        ]
+      },
+      "records": {
+        "about": [ "Records in {relatedToFile} that have attachments, in key order, 100 at a time. Open one for its files." ],
+        "list": { "operation": "attachments.records", "rows": "records", "item": "record", "pages": "more",
+          "more": { "title": "More records", "description": "More {relatedToFile} records" },
+          "args": { "relatedToFile": { "from": "item.relatedToFile", "required": true }, "relatedToSchemaName": { "from": "item.relatedToSchemaName" }, "pageSize": 100 },
+          "why": "An operating default: one native read of a few hundred rows is quick, while hundreds of parent records with their attachments take several seconds, so 100 records opens a big table promptly." }
+      },
+      "recent": {
+        "about": [ "Records you opened from Attachments or from a change entry." ],
+        "list": { "handler": "attachments.recent", "item": "recentRecord" }
+      },
+      "docTypes": {
+        "order": "user",
+        "about": [ "Each document type and where Epicor stores its files. Storage settings and credentials are never read." ],
+        "list": { "operation": "docTypes.list", "rows": "items", "item": "docType" }
+      }
+    },
+    "items": {
+      "table": {
+        "key": [ "relatedToFile", "relatedToSchemaName" ], "title": "{relatedToFile}", "description": "Records in {relatedToFile} with attachments", "type": "Table", "opens": "records"
+      },
+      "record": {
+        "key": [ "relatedToFile", "relatedToSchemaName", "key1", "key2", "key3", "key4", "key5", "key6" ],
+        "title": { "join": "/", "parts": [ "{key1}", "{key2}", "{key3}", "{key4}", "{key5}", "{key6}" ] }, "fallbackTitle": "{relatedToFile}",
+        "type": "{attachments|plural:attachment}",
+        "location": { "relatedToSchemaName": { "from": "item.relatedToSchemaName" }, "relatedToFile": { "from": "item.relatedToFile", "required": true },
+          "key1": { "from": "item.key1" }, "key2": { "from": "item.key2" }, "key3": { "from": "item.key3" },
+          "key4": { "from": "item.key4" }, "key5": { "from": "item.key5" }, "key6": { "from": "item.key6" } },
+        "actions": [
+          { "id": "check", "label": "Check storage", "icon": "search", "operation": "files.check", "handler": "attachments.check" },
+          { "id": "forget", "label": "Remove from Recently opened", "icon": "close", "local": true, "handler": "attachments.forget" }
+        ]
+      },
+      "recentRecord": {
+        "key": [ "relatedToFile", "relatedToSchemaName", "key1", "key2", "key3", "key4", "key5", "key6" ],
+        "title": { "join": " ", "parts": [ "{relatedToFile}", { "join": "/", "parts": [ "{key1}", "{key2}", "{key3}", "{key4}", "{key5}", "{key6}" ] } ] },
+        "time": "at",
+        "location": { "relatedToSchemaName": { "from": "item.relatedToSchemaName" }, "relatedToFile": { "from": "item.relatedToFile", "required": true },
+          "key1": { "from": "item.key1" }, "key2": { "from": "item.key2" }, "key3": { "from": "item.key3" },
+          "key4": { "from": "item.key4" }, "key5": { "from": "item.key5" }, "key6": { "from": "item.key6" } },
+        "actions": [
+          { "id": "check", "label": "Check storage", "icon": "search", "operation": "files.check", "handler": "attachments.check" },
+          { "id": "forget", "label": "Remove from Recently opened", "icon": "close", "local": true, "handler": "attachments.forget" }
+        ]
+      },
+      "docType": {
+        "key": [ "docTypeId" ], "title": "{docTypeId}", "fallbackTitle": "(company default)", "type": "{storage}", "icon": "doctype",
+        "description": { "join": " · ", "parts": [ "{description}", "{storage}", "{linkOnly|flag:link only}" ] },
+        "preview": [ { "block": "properties", "flat": true } ]
+      }
+    }
+  },
+  "representations": [
+    { "representation": "file", "scope": "live attachment or capture of one reference", "source": "AttachmentSvc.DownloadFileFromDocumentStorage", "content": "the stored file, unchanged" },
+    { "representation": "files.zip", "scope": "capture of several references", "source": "AttachmentSvc.DownloadFileFromDocumentStorage", "content": "one stored entry per captured file plus manifest.json (attachments-manifest/1)" }
+  ],
+  "storageTypes": [
+    { "storageType": 1, "storage": "sharePoint", "linkOnly": false },
+    { "storageType": 2, "storage": "fileSystem", "linkOnly": false },
+    { "storageType": 3, "storage": "attachmentLink", "linkOnly": true },
+    { "storageType": 4, "storage": "collaborationLink", "linkOnly": true },
+    { "storageType": 5, "storage": "ecm", "linkOnly": false },
+    { "storageType": 6, "storage": "dropbox", "linkOnly": false },
+    { "storageType": 7, "storage": "googleDrive", "linkOnly": false }
+  ],
+  "errorCodes": [
+    { "code": "NOT_FOUND", "meaning": "No XFileRef with that number is readable by this caller." },
+    { "code": "LINK_ONLY", "meaning": "The document type stores a link (storage type 3 or 4); the link is not followed." },
+    { "code": "MISSING_AT_SOURCE", "meaning": "The reference exists but the storage no longer has the file." },
+    { "code": "STORAGE_NOT_CONFIGURED", "meaning": "Blank document type and no company default attachment type." },
+    { "code": "ACCESS_DENIED", "meaning": "Epicor refused the service call for this caller." },
+    { "code": "DOWNLOAD_FAILED", "meaning": "Any other native failure; the native message is kept." }
+  ],
+  "excluded": [
+    { "method": "DownloadFile", "reason": "The server-path route; it refuses SharePoint and other non-file-system locators (12.2). DownloadFileFromDocumentStorage covers every storage type." },
+    { "method": "GetAccountForUser / GetAccountForServer / GetCredentialsForServer / SetAccountFor*", "reason": "Return or change storage credentials. Never called." },
+    { "method": "UploadFile* / Update / DeleteByID / DeleteFile*", "reason": "Writes are not part of this provider. Attaching a file needs storage upload, XFileRef/XFileAttch creation and lost-reply reconciliation, each separately qualified." },
+    { "method": "Sp* / DocStar* / Dropbox* / Google*", "reason": "Backend-specific routes. The storage dispatcher selects them from the document type." }
+  ]
+}

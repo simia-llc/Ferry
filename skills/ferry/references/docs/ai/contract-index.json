@@ -1,0 +1,4585 @@
+{
+  "documentation_schema": "ferry-ai-reference/1",
+  "kind": "static-documentation-snapshot",
+  "authority": "Source defines implementation; independent native readback and authenticated descriptors define installed state. This index grants no mutation authority.",
+  "sdk_version": "1.0.0",
+  "public_protocol": "ferry/2",
+  "storage_contract_major": 1,
+  "host": "Ferry/Dispatch",
+  "native_signature": {
+    "inputs": [
+      {
+        "order": 1,
+        "name": "iOperation",
+        "type": "System.String"
+      },
+      {
+        "order": 2,
+        "name": "iRequest",
+        "type": "System.Data.DataSet"
+      },
+      {
+        "order": 3,
+        "name": "iBase64",
+        "type": "System.String"
+      }
+    ],
+    "outputs": [
+      {
+        "order": 1,
+        "name": "oData",
+        "type": "System.Data.DataSet"
+      },
+      {
+        "order": 2,
+        "name": "oBase64",
+        "type": "System.String"
+      },
+      {
+        "order": 3,
+        "name": "oSuccess",
+        "type": "System.Boolean"
+      },
+      {
+        "order": 4,
+        "name": "oErrorCode",
+        "type": "System.String"
+      },
+      {
+        "order": 5,
+        "name": "oErrorMessage",
+        "type": "System.String"
+      },
+      {
+        "order": 6,
+        "name": "oEpicorMessage",
+        "type": "System.String"
+      },
+      {
+        "order": 7,
+        "name": "oRetryable",
+        "type": "System.Boolean"
+      },
+      {
+        "order": 8,
+        "name": "oUncertain",
+        "type": "System.Boolean"
+      },
+      {
+        "order": 9,
+        "name": "oNextCursor",
+        "type": "System.String"
+      },
+      {
+        "order": 10,
+        "name": "oErrorData",
+        "type": "System.Data.DataSet"
+      }
+    ]
+  },
+  "io_contract_version": 1,
+  "browser_client": {
+    "address": "FerryClient/Get",
+    "contract": "ferry/browser-client/1",
+    "inputs": [],
+    "outputs": {
+      "oDescriptor": "System.String",
+      "oSource": "System.String"
+    },
+    "factories": [
+      "createFerry",
+      "createEpicorCall",
+      "createBlobSource"
+    ],
+    "owner": "Ferry",
+    "builder": "scripts/build-native.py",
+    "guide": "docs/ai/INSTALLED-BROWSER-CLIENT.md",
+    "included_in_all_maintained_targets": true,
+    "native_database_access": 0,
+    "native_references": []
+  },
+  "wire_rules": {
+    "json_in_output_strings": false,
+    "base64_for_bytes_only": true,
+    "file_table": "Files",
+    "facts_table": "Result",
+    "nested_path_separator": "__",
+    "request_array_marker": "CollectionTables.Path",
+    "empty_cursor_means_end": true,
+    "unknown_native_value": "DBNull"
+  },
+  "sdk_methods": {
+    "settings": [
+      "effective"
+    ],
+    "plugins": [
+      "list",
+      "refresh"
+    ],
+    "files": [
+      "stat",
+      "list",
+      "aggregate",
+      "read",
+      "updateMetadata",
+      "metadataStatus",
+      "reconcileMetadata",
+      "closeMetadata",
+      "delete",
+      "copy",
+      "move",
+      "remove",
+      "rename",
+      "setMetadata",
+      "hash",
+      "verify",
+      "compare",
+      "pages",
+      "entries"
+    ],
+    "readers": [
+      "open",
+      "reopen"
+    ],
+    "io": [
+      "plan",
+      "status",
+      "list",
+      "advance",
+      "reconcile",
+      "cancel",
+      "close",
+      "cleanup"
+    ],
+    "directories": [
+      "create",
+      "ensure",
+      "remove",
+      "rename",
+      "move",
+      "walk"
+    ],
+    "batches": [
+      "plan",
+      "add",
+      "addTree",
+      "seal",
+      "execute",
+      "status",
+      "reconcile",
+      "cancel",
+      "close"
+    ],
+    "transfers": [
+      "status",
+      "advance",
+      "reconcile",
+      "cancel",
+      "close",
+      "cleanup",
+      "maintenance"
+    ],
+    "archives": [
+      "create",
+      "open",
+      "edit",
+      "save",
+      "status",
+      "reconcile",
+      "cancel",
+      "close",
+      "downloadZip",
+      "renameEntry",
+      "moveEntry",
+      "removeEntry",
+      "ensureDirectory"
+    ],
+    "root": [
+      "upload",
+      "download",
+      "pluginCall"
+    ],
+    "efx": [
+      "raw",
+      "lifecycle",
+      "describe",
+      "defaults",
+      "definition",
+      "definitions",
+      "libraries",
+      "functions",
+      "select",
+      "selectAll",
+      "writeView",
+      "exportSelection",
+      "capture",
+      "export",
+      "preview",
+      "apply",
+      "create",
+      "validateCode",
+      "completeCode",
+      "validateWorkflow",
+      "validateExpression",
+      "completeExpression",
+      "stageInput",
+      "inspectImport",
+      "previewImport",
+      "import",
+      "install",
+      "applyImportPlan",
+      "status",
+      "reconcile",
+      "closeCapture",
+      "closeOperation",
+      "wrap",
+      "location",
+      "content",
+      "callTemplates",
+      "referenceMarkdown",
+      "search",
+      "relationships"
+    ],
+    "bpm": [
+      "raw",
+      "describe",
+      "methods",
+      "methodsAll",
+      "readObject",
+      "method",
+      "directives",
+      "workflow",
+      "context",
+      "preview",
+      "apply",
+      "writeDirective",
+      "setEnabled",
+      "deleteDirective",
+      "createDirective",
+      "validateDirective",
+      "validateCode",
+      "completeCode",
+      "validateExpression",
+      "completeExpression",
+      "authoring",
+      "capture",
+      "export",
+      "closeCapture",
+      "stageInput",
+      "inspectImport",
+      "previewImport",
+      "import",
+      "registerMethods",
+      "prepareTriggers",
+      "regenerateUbaq",
+      "updateGroup",
+      "deleteGroup",
+      "status",
+      "reconcile",
+      "closeOperation",
+      "content",
+      "search",
+      "referenceMarkdown",
+      "relationships",
+      "location",
+      "packageLocation",
+      "compiledLocation",
+      "directiveTypes",
+      "directiveTypeName"
+    ],
+    "reports": [
+      "raw",
+      "reportFolderHash",
+      "describe",
+      "styles",
+      "style",
+      "rdds",
+      "rdd",
+      "rdl",
+      "layouts",
+      "history",
+      "historyVersion",
+      "structuredOutputs",
+      "structuredOutput",
+      "eis",
+      "ei",
+      "exportPackage",
+      "captureStatus",
+      "closeCapture",
+      "stageInput",
+      "publishLayouts",
+      "restoreHistory",
+      "importRdd",
+      "importStyle",
+      "copyStyle",
+      "importStructuredOutput",
+      "importEi",
+      "operationStatus",
+      "reconcile",
+      "closeOperation",
+      "layoutLocation",
+      "rddLocation",
+      "styleLocation",
+      "historyLocation",
+      "eiLocation",
+      "captureLocation"
+    ],
+    "reportStore": [
+      "raw",
+      "describe",
+      "list",
+      "get",
+      "driftCheck",
+      "drift"
+    ],
+    "table": [
+      "raw",
+      "encodeWhere",
+      "restoreRows",
+      "describe",
+      "tables",
+      "tablesAll",
+      "table",
+      "query",
+      "pages",
+      "capture",
+      "captureStatus",
+      "closeCapture",
+      "captureLocation"
+    ],
+    "evidence": [
+      "catalog",
+      "probe",
+      "discover",
+      "provider",
+      "logs",
+      "windows",
+      "posting",
+      "bo",
+      "db",
+      "artifact",
+      "importHar",
+      "importEventXml",
+      "normalizeTaskParameters",
+      "dataset",
+      "compare",
+      "transform",
+      "csv",
+      "prepareBundle",
+      "bundle"
+    ]
+  },
+  "host_operations": [
+    "batch.add",
+    "batch.cancel",
+    "batch.claim",
+    "batch.close",
+    "batch.plan",
+    "batch.reconcile",
+    "batch.seal",
+    "batch.selectionComplete",
+    "batch.status",
+    "bundle.advance",
+    "bundle.begin",
+    "bundle.close",
+    "bundle.status",
+    "delete",
+    "io.advance",
+    "io.begin",
+    "io.cancel",
+    "io.cleanup",
+    "io.close",
+    "io.list",
+    "io.plan",
+    "io.reconcile",
+    "io.status",
+    "list",
+    "plugin.call",
+    "plugins.list",
+    "plugins.refresh",
+    "read",
+    "settings.effective",
+    "stat",
+    "updateMetadata",
+    "upload.advance",
+    "upload.begin",
+    "upload.cancel",
+    "upload.cleanup",
+    "upload.cleanup.scan",
+    "upload.close",
+    "upload.publish",
+    "upload.reconcile",
+    "upload.status",
+    "upload.write"
+  ],
+  "build_targets": {
+    "epicor-11.3.200-ef6": {
+      "epicorVersion": "4.3.200",
+      "nativeApi": "ice-4.3.200",
+      "fileStoreEf": "ef6",
+      "catalogProfile": "epicor-11.3.200-ef6-build-only",
+      "libraries": [
+        "Ferry",
+        "FerryStorage",
+        "FerrySandbox",
+        "FerryFileTransfer",
+        "FerryZip",
+        "FerryCustomizationStore",
+        "FerryServerReferences",
+        "FerryEfx",
+        "FerryBpm",
+        "FerryBaq",
+        "FerryTable",
+        "FerryAttachments",
+        "FerryReports",
+        "FerryReportStore",
+        "FerrySystemMonitor",
+        "FerryClient"
+      ],
+      "externalDependencies": [
+        "CallLib contract 1 with CallUBAQ",
+        "Silica contract 2 (epicor-11.3.200 lane)"
+      ],
+      "evidence": "docs/RELEASE-STATUS.md",
+      "qualification": "Build profile only. Check imported source, access and runtime behavior on the receiving system.",
+      "efxQualification": "Read the installed descriptor. API profiles can exclude editor and lifecycle operations.",
+      "bpmQualification": "Native authorization applies. The classic API profile refuses writes except copy.apply, which is qualified on its own. Other profiles retain operation-specific checks.",
+      "baqQualification": "Compiled, discovered and smoke-tested read-only on 11.3.200.39. Not qualified further.",
+      "tableQualification": "Compiled, discovered and smoke-tested read-only on 11.3.200.39. Not qualified further.",
+      "attachmentsQualification": "Compiled, discovered and smoke-tested read-only on 11.3.200.39. Not qualified further.",
+      "reportsQualification": "Compiled, discovered and smoke-tested read-only on 11.3.200.39. Writes are unqualified on this lane. history.list uses the ICE 4.3.200 GetList route, not yet tested live on this lane.",
+      "reportStoreQualification": "Compiled, discovered and smoke-tested read-only on 11.3.200.39. Not qualified further.",
+      "systemMonitorQualification": "Compiled, discovered and smoke-tested read-only on 11.3.200.39. Submission, cancel, schedule removal, report delete and printing are unqualified on this lane. Tasks report hostServerId as null: ICE 4.3.200 has no such field."
+    },
+    "epicor-12.1-ef6": {
+      "epicorVersion": "5.1.100",
+      "fileStoreEf": "ef6",
+      "efxLifecycleUnqualified": true,
+      "bpmIce51": true,
+      "libraries": [
+        "Ferry",
+        "FerryStorage",
+        "FerrySandbox",
+        "FerryFileTransfer",
+        "FerryZip",
+        "FerryCustomizationStore",
+        "FerryServerReferences",
+        "FerryEfx",
+        "FerryBpm",
+        "FerryBaq",
+        "FerryTable",
+        "FerryAttachments",
+        "FerryReports",
+        "FerryReportStore",
+        "FerrySystemMonitor",
+        "FerryClient"
+      ],
+      "externalDependencies": [
+        "Silica contract 2",
+        "CallLib contract 1 with CallUBAQ"
+      ],
+      "evidence": "docs/RELEASE-STATUS.md",
+      "efxQualification": "Read the installed descriptor. API profiles can exclude editor and lifecycle operations.",
+      "bpmQualification": "Native authorization applies. The classic API profile refuses writes except copy.apply, which is qualified on its own. Other profiles retain operation-specific checks.",
+      "qualification": "Build profile only. Check imported source, access and runtime behavior on the receiving system.",
+      "baqQualification": "Read-only. Check the installed descriptor and native authorization on the receiving system.",
+      "tableQualification": "Read-only, in-memory BAQ as the caller. Compiled, discovered and smoke-tested read-only on 12.1. Same source as 12.2. See docs/TABLE.md.",
+      "attachmentsQualification": "Read-only. Check the installed descriptor, native authorization and the receiving system's attachment storage.",
+      "reportsQualification": "Reads and writes under native authorization. Build-only on this lane; check the installed descriptor and qualify writes on owned fixtures.",
+      "reportStoreQualification": "Compiled, discovered and smoke-tested read-only on 12.1. Not qualified further.",
+      "systemMonitorQualification": "Caller scope; all users for security managers. Qualify reads, submission, task.cancel, schedule.remove, report delete and printing on the receiving system."
+    },
+    "epicor-12.2-efcore": {
+      "epicorVersion": "5.2.100",
+      "fileStoreEf": "efcore",
+      "libraries": [
+        "Ferry",
+        "FerryStorage",
+        "FerrySandbox",
+        "FerryFileTransfer",
+        "FerryZip",
+        "FerryCustomizationStore",
+        "FerryServerReferences",
+        "FerryEfx",
+        "FerryBpm",
+        "FerryBaq",
+        "FerryTable",
+        "FerryAttachments",
+        "FerryReports",
+        "FerryReportStore",
+        "FerrySystemMonitor",
+        "FerryClient"
+      ],
+      "externalDependencies": [
+        "Silica contract 2",
+        "CallLib contract 1 with CallUBAQ"
+      ],
+      "evidence": "docs/RELEASE-STATUS.md",
+      "efxQualification": "Read the installed descriptor. API profiles can exclude editor and lifecycle operations.",
+      "bpmQualification": "Native authorization applies. The classic API profile refuses writes except copy.apply, which is qualified on its own. Other profiles retain operation-specific checks.",
+      "qualification": "Build profile only. Check imported source, access and runtime behavior on the receiving system.",
+      "baqQualification": "Read-only. Check the installed descriptor and native authorization on the receiving system.",
+      "attachmentsQualification": "Read-only. Check the installed descriptor, native authorization and the receiving system's attachment storage.",
+      "reportsQualification": "Reads and writes under native authorization. See docs/REPORTS.md for the 12.2 qualification; qualify writes on owned fixtures.",
+      "tableQualification": "Read-only, in-memory BAQ as the caller. See docs/TABLE.md for the 12.2 qualification.",
+      "reportStoreQualification": "Read-only typed Db query over Ice.CustomReportStore (DB access read-only, one table reference). See docs/REPORT-STORE.md.",
+      "systemMonitorQualification": "Caller scope; all users for security managers. Qualify reads, submission, task.cancel, schedule.remove, report delete and printing on the receiving system."
+    }
+  },
+  "providers": [
+    {
+      "address": "FerrySsrs/FerryPlugin_Ssrs",
+      "source": "plugins/Ssrs.cs",
+      "reference": "docs/ai/SSRS.md",
+      "advertised_operations": [
+        "describe",
+        "sources.list",
+        "query",
+        "details",
+        "capture.open",
+        "capture.status",
+        "capture.close",
+        "stat",
+        "list",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "own report history; captureId/representation and exact decimal ordinal",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Ssrs.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Ssrs.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "captureId,representation"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "optional_build_flag": "--include-evidence",
+      "source_contract": "ferry.epicor.report-history/1",
+      "native_qualification": "Current-user report history only. Check capture, access and cleanup on the receiving system.",
+      "source_allocation": "one native page and one projected record; retained access rechecks every exact parent/task",
+      "editable_metadata": []
+    },
+    {
+      "address": "FerryStorage/FerryPlugin_FileStore",
+      "source": "plugins/FileStore.cs",
+      "reference": "docs/ai/FILESTORE.md",
+      "advertised_operations": [
+        "stat",
+        "read.request.acquire",
+        "read.acquire",
+        "read",
+        "read.begin",
+        "read.status",
+        "read.close",
+        "publish",
+        "reconcile",
+        "list",
+        "list.aggregate",
+        "updateMetadata",
+        "delete",
+        "rename"
+      ],
+      "location": "exact id; optional exact filename/association lookup",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": false,
+      "whole_object_buffering": true,
+      "ordinary_publication": true,
+      "replacement_policies": [
+        "fail",
+        "replace"
+      ],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "flat",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "flat",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "updateMetadata",
+            "kind": "flat",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileStore.cs"
+          }
+        ],
+        "ioPolicies": [
+          {
+            "operation": "publish",
+            "policyKind": "onExists",
+            "value": "fail",
+            "enforcement": "observedPrecheck"
+          },
+          {
+            "operation": "publish",
+            "policyKind": "onExists",
+            "value": "replace",
+            "enforcement": "observedPrecheck"
+          },
+          {
+            "operation": "rename",
+            "policyKind": "namePolicy",
+            "value": "provider",
+            "enforcement": "observedPrecheck"
+          }
+        ],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "supported",
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "delete",
+            "tokenKind": "content",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "supported",
+            "evidenceRef": "plugins/FileStore.cs"
+          },
+          {
+            "operation": "updateMetadata",
+            "tokenKind": "revision",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "supported",
+            "evidenceRef": "plugins/FileStore.cs"
+          }
+        ],
+        "ioMetadata": [
+          {
+            "field": "provider.category",
+            "meaning": "descriptive",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "provider.category"
+          },
+          {
+            "field": "provider.fileType",
+            "meaning": "descriptive",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "provider.fileType"
+          },
+          {
+            "field": "provider.relatedToSchemaName",
+            "meaning": "association",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "provider.relatedToSchemaName"
+          },
+          {
+            "field": "provider.relatedToTable",
+            "meaning": "association",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "provider.relatedToTable"
+          },
+          {
+            "field": "provider.foreignSysRowID",
+            "meaning": "association",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "provider.foreignSysRowID"
+          }
+        ],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "id"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerrySandbox/FerryPlugin_SandboxFolder",
+      "source": "plugins/SandboxFolder.cs",
+      "reference": "docs/ai/SANDBOX-IO.md",
+      "advertised_operations": [
+        "stat",
+        "list",
+        "read.acquire",
+        "read",
+        "read.begin",
+        "read.status",
+        "read.close",
+        "publish",
+        "reconcile",
+        "updateMetadata",
+        "metadata.status",
+        "metadata.reconcile",
+        "metadata.close",
+        "delete",
+        "directory.ensure",
+        "directory.remove"
+      ],
+      "location": "ServerFolder name and relative path",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": false,
+      "whole_object_buffering": false,
+      "ordinary_publication": true,
+      "replacement_policies": [
+        "fail",
+        "overwrite"
+      ],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "updateMetadata",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          }
+        ],
+        "ioPolicies": [
+          {
+            "operation": "publish",
+            "policyKind": "onExists",
+            "value": "fail",
+            "enforcement": "unknown"
+          },
+          {
+            "operation": "publish",
+            "policyKind": "onExists",
+            "value": "overwrite",
+            "enforcement": "unconditional"
+          },
+          {
+            "operation": "directory.ensure",
+            "policyKind": "parents",
+            "value": "require",
+            "enforcement": "native"
+          },
+          {
+            "operation": "directory.ensure",
+            "policyKind": "parents",
+            "value": "create",
+            "enforcement": "native"
+          }
+        ],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "unavailable",
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          },
+          {
+            "operation": "delete",
+            "tokenKind": "content",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "supported",
+            "evidenceRef": "plugins/SandboxFolder.cs"
+          }
+        ],
+        "ioMetadata": [
+          {
+            "field": "provider.note",
+            "meaning": "descriptive",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "provider.note"
+          },
+          {
+            "field": "provider.source",
+            "meaning": "descriptive",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "provider.source"
+          }
+        ],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "folder,path"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "editable_metadata": [
+        "provider.note",
+        "provider.source"
+      ],
+      "readonly_metadata": [
+        "provider.publishedAt",
+        "provider.publishedBy",
+        "provider.publishedSha256",
+        "provider.metadataUpdatedAt",
+        "provider.metadataUpdatedBy",
+        "provider.metadataOperationId"
+      ],
+      "metadata_recovery_version": 1,
+      "metadata_recovery_operations": [
+        "metadata.status",
+        "metadata.reconcile",
+        "metadata.close"
+      ],
+      "metadata_identity_scope": [
+        "selectedFolder",
+        "company",
+        "authenticatedUser",
+        "tenant",
+        "exactPath",
+        "patchDigest"
+      ],
+      "event_metadata_is_current_file_identity": false,
+      "atomic_revision_guard": false
+    },
+    {
+      "address": "FerryFileTransfer/FerryPlugin_FileTransfer",
+      "source": "plugins/FileTransfer.cs",
+      "reference": "docs/ai/FILETRANSFER.md",
+      "advertised_operations": [
+        "stat",
+        "list",
+        "read.acquire",
+        "read",
+        "read.begin",
+        "read.status",
+        "read.close",
+        "delete",
+        "publish",
+        "reconcile"
+      ],
+      "location": "SpecialFolder name and relative path",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": true,
+      "replacement_policies": [
+        "overwrite"
+      ],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "hierarchy",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/FileTransfer.cs"
+          }
+        ],
+        "ioPolicies": [
+          {
+            "operation": "publish",
+            "policyKind": "onExists",
+            "value": "overwrite",
+            "enforcement": "unconditional"
+          }
+        ],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "unavailable",
+            "evidenceRef": "plugins/FileTransfer.cs"
+          },
+          {
+            "operation": "delete",
+            "tokenKind": "content",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "supported",
+            "evidenceRef": "plugins/FileTransfer.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "folder,path"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerryServerReferences/FerryPlugin_ServerReferences",
+      "source": "plugins/ServerReferences.cs",
+      "reference": "docs/ai/SERVER-REFERENCES.md",
+      "advertised_operations": [
+        "stat",
+        "list",
+        "read.acquire",
+        "read",
+        "read.begin",
+        "read.status",
+        "read.close"
+      ],
+      "location": "exact catalog assemblyId",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/ServerReferences.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/ServerReferences.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "assemblyId"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerryCustomizationStore/FerryPlugin_CustomizationStore",
+      "source": "plugins/CustomizationStore.cs",
+      "reference": "docs/ai/CUSTOMIZATIONSTORE.md",
+      "advertised_operations": [
+        "stat",
+        "list",
+        "read.acquire",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.close",
+        "publish",
+        "reconcile",
+        "updateMetadata",
+        "delete"
+      ],
+      "location": "view plus exact folder/assembly/version/payload",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": true,
+      "replacement_policies": [
+        "fail",
+        "overwrite"
+      ],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "updateMetadata",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          }
+        ],
+        "ioPolicies": [
+          {
+            "operation": "publish",
+            "policyKind": "onExists",
+            "value": "fail",
+            "enforcement": "observedPrecheck"
+          },
+          {
+            "operation": "publish",
+            "policyKind": "onExists",
+            "value": "overwrite",
+            "enforcement": "unconditional"
+          }
+        ],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "unavailable",
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          },
+          {
+            "operation": "delete",
+            "tokenKind": "content",
+            "enforcementPoint": "observedPrecheck",
+            "atomic": false,
+            "support": "supported",
+            "evidenceRef": "plugins/CustomizationStore.cs"
+          }
+        ],
+        "ioMetadata": [
+          {
+            "field": "provider.info",
+            "meaning": "descriptive",
+            "valueType": "string",
+            "readable": true,
+            "writable": true,
+            "clearable": true,
+            "preservationMode": "explicit",
+            "writePath": "info"
+          },
+          {
+            "field": "provider.forcePdbLoad",
+            "meaning": "backend",
+            "valueType": "boolean",
+            "readable": true,
+            "writable": true,
+            "clearable": false,
+            "preservationMode": "explicit",
+            "writePath": "forcePdbLoad"
+          }
+        ],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "view,folder,assembly,version,payload"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerryEfx/FerryPlugin_Efx",
+      "source": "plugins/Efx.cs",
+      "reference": "docs/ai/EFX.md",
+      "advertised_operations": [
+        "changes.apply",
+        "owner.change",
+        "lifecycle.demote",
+        "dependencies.cycle",
+        "dependencies.order",
+        "export.capture",
+        "defaults.get",
+        "function.info",
+        "functions.search",
+        "functions.list",
+        "workflow.get",
+        "definitions.get",
+        "definition.get",
+        "library.info",
+        "libraries.search",
+        "libraries.list",
+        "import.apply",
+        "install.apply",
+        "identifier.function",
+        "identifier.parameter",
+        "identifier.library",
+        "lifecycle.promote",
+        "lifecycle.uninstall",
+        "schema.describe",
+        "capture.open",
+        "changes.preview",
+        "library.create",
+        "operation.status",
+        "operation.reconcile",
+        "list",
+        "stat",
+        "read.status",
+        "read.begin",
+        "read",
+        "read.acquire",
+        "read.close",
+        "validation.code",
+        "completion.code",
+        "validation.workflow",
+        "validation.expression",
+        "completion.expression",
+        "authoring.widgets",
+        "authoring.eol",
+        "authoring.references",
+        "authoring.dbEntities",
+        "authoring.entities",
+        "authoring.identifier",
+        "authoring.types",
+        "expression.preprocess",
+        "authoring.serviceKinds",
+        "authoring.services",
+        "authoring.serviceApi",
+        "authoring.tableset",
+        "authoring.tablesetInCompany",
+        "input.begin",
+        "input.write",
+        "input.seal",
+        "input.status",
+        "input.close",
+        "import.inspect",
+        "import.preview",
+        "capture.close",
+        "operation.close",
+        "selection.preview",
+        "import.managed",
+        "export.selection",
+        "content.search",
+        "content.relationships",
+        "content.advance",
+        "content.status",
+        "content.page",
+        "content.close",
+        "copy.preview",
+        "copy.apply"
+      ],
+      "location": "exact library/function/representation or owned input/capture identity",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Efx.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Efx.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "libraryId,functionId,representation,captureId"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerryBpm/FerryPlugin_Bpm",
+      "source": "plugins/Bpm.cs",
+      "reference": "docs/ai/BPM.md",
+      "advertised_operations": [
+        "schema.describe",
+        "methods.list",
+        "methods.read",
+        "method.get",
+        "directives.list",
+        "workflow.get",
+        "context.get",
+        "changes.preview",
+        "changes.apply",
+        "directive.create",
+        "validation.directive",
+        "validation.code",
+        "validation.expression",
+        "completion.code",
+        "completion.expression",
+        "authoring.widgets",
+        "authoring.eol",
+        "authoring.references",
+        "authoring.variableTypes",
+        "authoring.identifier",
+        "authoring.dbEntities",
+        "authoring.types",
+        "authoring.classes",
+        "authoring.externalFolders",
+        "authoring.groups",
+        "authoring.entities",
+        "authoring.services",
+        "authoring.tables",
+        "list",
+        "stat",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close",
+        "capture.open",
+        "export.capture",
+        "capture.close",
+        "input.begin",
+        "input.write",
+        "input.seal",
+        "input.close",
+        "input.status",
+        "import.inspect",
+        "import.preview",
+        "import.apply",
+        "methods.register",
+        "triggers.prepare",
+        "ubaq.regenerate",
+        "group.update",
+        "group.delete",
+        "operation.status",
+        "operation.reconcile",
+        "operation.close",
+        "content.search",
+        "content.relationships",
+        "content.advance",
+        "content.status",
+        "content.page",
+        "content.close",
+        "copy.preview",
+        "copy.apply"
+      ],
+      "location": "exact source/methodCode/directiveId/representation, owned method or export captureId, or owned inputId",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Bpm.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Bpm.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "source,methodCode,directiveId,representation,captureId"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "native_writes": "12.1 and 12.2 permit supported writes. ICE 4.3.200 refuses nativeMutation as UNQUALIFIED_TARGET, except copy.apply.",
+      "native_qualification": "Check the installed descriptor, native authorization and each requested operation on the receiving system.",
+      "excluded_native_methods": [
+        "DeleteByID",
+        "RecompileDirectives",
+        "CleanupDirectives",
+        "InvalidateCaches",
+        "UpdateExt",
+        "ImportBySource",
+        "ImportMethod",
+        "GetAvailableReferencesWithFilter",
+        "DynamicQuerySvc.*ByID"
+      ]
+    },
+    {
+      "address": "FerryBaq/FerryPlugin_Baq",
+      "source": "plugins/Baq.cs",
+      "reference": "docs/ai/BAQ.md",
+      "advertised_operations": [
+        "schema.describe",
+        "queries.list",
+        "query.get",
+        "export.capture",
+        "results.capture",
+        "capture.status",
+        "capture.cancel",
+        "capture.close",
+        "list",
+        "stat",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "exact queryId/representation or owned captureId (export or results capture)",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Baq.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Baq.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "queryId,representation,captureId"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerryTable/FerryPlugin_Table",
+      "source": "plugins/Table.cs",
+      "reference": "docs/ai/TABLE.md",
+      "advertised_operations": [
+        "schema.describe",
+        "tables.list",
+        "table.describe",
+        "rows.query",
+        "rows.capture",
+        "capture.status",
+        "capture.close",
+        "list",
+        "stat",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "Schema.Table plus a structured selection (fields, where, orderBy) for pages; owned captureId for captured results",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Table.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Table.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "captureId,representation"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "native_route": "Unsaved one-table BAQ through DynamicQuerySvc.Execute as the caller; no SQL text, Db access or reflection.",
+      "native_qualification": "Read-only. Qualified on Kinetic 2026.100 (12.2). Reads also run on Kinetic 2025.2 (12.1). Check the installed descriptor and caller table/field security on the receiving system.",
+      "excluded_native_methods": [
+        "Db / EF / generated SQL / DbContext.Find",
+        "IN with a constant list",
+        "Writes, joins, calculated fields, aggregates"
+      ]
+    },
+    {
+      "address": "FerryReports/FerryPlugin_Reports",
+      "source": "plugins/Reports.cs",
+      "reference": "docs/ai/REPORTS.md",
+      "advertised_operations": [
+        "schema.describe",
+        "styles.list",
+        "style.get",
+        "rdds.list",
+        "rdd.get",
+        "rdl.get",
+        "layouts.resolve",
+        "history.list",
+        "history.get",
+        "structuredOutputs.list",
+        "structuredOutput.get",
+        "eis.list",
+        "ei.get",
+        "export.capture",
+        "capture.status",
+        "capture.close",
+        "input.begin",
+        "input.write",
+        "input.seal",
+        "input.status",
+        "input.close",
+        "rdl.publish",
+        "history.restore",
+        "rdd.import",
+        "style.import",
+        "style.copy",
+        "structuredOutput.import",
+        "ei.import",
+        "operation.status",
+        "operation.reconcile",
+        "operation.close",
+        "list",
+        "stat",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "live {kind: rdl path | rdd rptDefId | style reportId+styleNum | history stored printProgram+version}, owned captureId, owned inputId, or operationId for writes",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": null,
+      "native_writes": "rdl.publish, history.restore, rdd.import, style.import, style.copy, structuredOutput.import and ei.import under native authorization, with intent, receipts and readback reconciliation.",
+      "native_qualification": "Check the installed descriptor and qualify writes on owned fixtures on the receiving system.",
+      "excluded_native_methods": [
+        "ExportSsrsReports / ExportSsrsReportsToZip / PrepareZipWithSsrsReports",
+        "ImportSsrsRdl / ImportSsrsReports",
+        "ImportCustomSsrsReports",
+        "ImportZippedReports",
+        "RestoreReportFromHistory",
+        "DeleteCustomReport",
+        "Rendering (RunDirect, SubmitToAgent)"
+      ]
+    },
+    {
+      "address": "FerryReportStore/FerryPlugin_ReportStore",
+      "source": "plugins/ReportStore.cs",
+      "reference": "docs/ai/REPORT-STORE.md",
+      "advertised_operations": [
+        "describe",
+        "store.list",
+        "store.get",
+        "drift.check"
+      ],
+      "location": "display printProgram under reports/CustomReports/ or exact storedPrintProgram; read-only, tenant-scoped",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": false,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": null,
+      "native_database_access": 1,
+      "native_tables": [
+        "ICE.CustomReportStore (read-only)"
+      ],
+      "targets": [
+        "epicor-12.2-efcore"
+      ],
+      "native_qualification": "Read-only. Check the installed descriptor, database access and one drift.check on the receiving system. Reads also run on Kinetic 2025.2 (12.1)."
+    },
+    {
+      "address": "FerrySystemMonitor/FerryPlugin_SystemMonitor",
+      "source": "plugins/SystemMonitor.cs",
+      "reference": "docs/ai/SYSTEM-MONITOR.md",
+      "advertised_operations": [
+        "schema.describe",
+        "changes.check",
+        "tasks.list",
+        "task.get",
+        "task.log",
+        "task.cancel",
+        "schedules.list",
+        "schedule.remove",
+        "reports.parameters",
+        "reports.submit",
+        "reports.status",
+        "reports.close",
+        "printers.list",
+        "list",
+        "stat",
+        "delete",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "exact reportId for report outputs; tasks and schedules by native Int64 numbers as decimal text; submissions by caller UUID; caller scope, all users for security managers",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unknown",
+            "evidenceRef": "plugins/SystemMonitor.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "reportId"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerryAttachments/FerryPlugin_Attachments",
+      "source": "plugins/Attachments.cs",
+      "reference": "docs/ai/ATTACHMENTS.md",
+      "advertised_operations": [
+        "schema.describe",
+        "docTypes.list",
+        "attachments.list",
+        "attachments.tables",
+        "attachments.records",
+        "files.check",
+        "files.capture",
+        "capture.status",
+        "capture.close",
+        "list",
+        "stat",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "exact xFileRefNum, owned captureId, or a record folder {relatedToFile, keys} that lists xFileRefNum files",
+      "recursive_listing": false,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": true,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "catalog",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "catalog",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": true,
+            "evidenceRef": "plugins/Attachments.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Attachments.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "xFileRefNum,captureId"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "address": "FerryZip/FerryPlugin_Zip",
+      "source": "plugins/Zip.cs",
+      "reference": "docs/ai/ZIP.md",
+      "advertised_operations": [
+        "stat",
+        "list",
+        "read.acquire",
+        "read.session.acquire",
+        "read.entries.acquire",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.close",
+        "archive.read.acquire",
+        "archive.create",
+        "archive.open",
+        "archive.edit",
+        "archive.save",
+        "archive.status",
+        "archive.reconcile",
+        "archive.cancel",
+        "archive.close"
+      ],
+      "location": "archiveId/view/path from returned immutable handle",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "archive",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "archive",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "archive",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "archive",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "archive",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "archive",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "archive",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "archive",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "archive",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "archive",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "liveObservation",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Zip.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Zip.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "archiveId,view,path"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "limits_from_source": {
+        "basis": "ZIP32/ZIP64; backend capacity unknown; Stream Int64 and collections Int32 are representations",
+        "archive_bytes": null,
+        "entry_bytes": null,
+        "explicit_entries": null,
+        "name_utf8_bytes": 65535,
+        "total_bytes": null,
+        "sources": null,
+        "temporary_bytes": null,
+        "owner_records": null,
+        "work_seconds": null,
+        "ready_hours": null
+      },
+      "save_modes": [
+        "SaveAs",
+        "ReplaceOriginal"
+      ],
+      "name_policies": [
+        "exact",
+        "portable"
+      ],
+      "construction_resumable": false,
+      "request_budgets": [
+        "maxArchiveBytes",
+        "maxEntryBytes",
+        "maxTotalBytes",
+        "maxEntries",
+        "maxSources"
+      ],
+      "native_snapshot_copy": true,
+      "zip64": true,
+      "numeric_representations": {
+        "stream_offsets": "signed Int64",
+        "collection_counts": "signed Int32",
+        "sdk_exact_integers": 9007199254740991
+      }
+    },
+    {
+      "address": "FerryLogs/FerryPlugin_Logs",
+      "source": "plugins/Logs.cs",
+      "reference": "docs/ai/LOGS.md",
+      "advertised_operations": [
+        "describe",
+        "sources.list",
+        "capture.open",
+        "capture.status",
+        "capture.close",
+        "stat",
+        "list",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close",
+        "query",
+        "details",
+        "nearby",
+        "statistics",
+        "observe",
+        "codec.acquire"
+      ],
+      "location": "owned captureId/representation; source selection preserves existing provider identity",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/Logs.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/Logs.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "captureId,representation"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "optional_build_flag": "--include-evidence",
+      "native_qualification": "Check source, access and runtime behavior on the receiving system. WindowsEvents requires Windows.",
+      "source_allocation": "source-specific: full file/native response or one record may allocate",
+      "editable_metadata": []
+    },
+    {
+      "address": "FerryWindowsEvents/FerryPlugin_WindowsEvents",
+      "source": "plugins/WindowsEvents.cs",
+      "reference": "docs/ai/WINDOWS-EVENTS.md",
+      "advertised_operations": [
+        "describe",
+        "sources.list",
+        "query",
+        "details",
+        "capture.open",
+        "capture.status",
+        "capture.close",
+        "stat",
+        "list",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "owned captureId/representation; local host/channel native evidence identity",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/WindowsEvents.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "captureId,representation"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "optional_build_flag": "--include-evidence",
+      "native_qualification": "Check source, access and runtime behavior on the receiving system. WindowsEvents requires Windows.",
+      "source_allocation": "source-specific: full file/native response or one record may allocate",
+      "editable_metadata": []
+    },
+    {
+      "address": "FerryPostingLogs/FerryPlugin_PostingLogs",
+      "source": "plugins/PostingLogs.cs",
+      "reference": "docs/ai/POSTING-LOGS.md",
+      "advertised_operations": [
+        "describe",
+        "sources.list",
+        "query",
+        "details",
+        "capture.open",
+        "capture.status",
+        "capture.close",
+        "stat",
+        "list",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "owned captureId/representation; posting GUID and canonical Int64 node text",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/PostingLogs.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/PostingLogs.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "captureId,representation"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "optional_build_flag": "--include-evidence",
+      "native_qualification": "Check source, access and runtime behavior on the receiving system. WindowsEvents requires Windows.",
+      "source_allocation": "source-specific: full file/native response or one record may allocate",
+      "editable_metadata": []
+    },
+    {
+      "address": "FerryBOExport/FerryPlugin_BOExport",
+      "source": "plugins/BOExport.cs",
+      "reference": "docs/ai/BO-EXPORT.md",
+      "advertised_operations": [
+        "describe",
+        "sources.list",
+        "query",
+        "details",
+        "capture.open",
+        "capture.status",
+        "capture.close",
+        "stat",
+        "list",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "owned captureId/representation; admitted BO profile and exact native keys",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/BOExport.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/BOExport.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "captureId,representation"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "optional_build_flag": "--include-evidence",
+      "native_qualification": "Check source, access and runtime behavior on the receiving system. WindowsEvents requires Windows.",
+      "source_allocation": "source-specific: full file/native response or one record may allocate",
+      "editable_metadata": []
+    },
+    {
+      "address": "FerryDbExport/FerryPlugin_DbExport",
+      "source": "plugins/DbExport.cs",
+      "reference": "docs/ai/DB-EXPORT.md",
+      "advertised_operations": [
+        "describe",
+        "sources.list",
+        "query",
+        "details",
+        "capture.open",
+        "capture.status",
+        "capture.close",
+        "stat",
+        "list",
+        "read.begin",
+        "read.status",
+        "read",
+        "read.acquire",
+        "read.close"
+      ],
+      "location": "owned captureId/representation; explicit company/parent mapped-entity profile",
+      "recursive_listing": true,
+      "published_by_default": false,
+      "managed_snapshot": true,
+      "snapshot_required": true,
+      "whole_object_buffering": false,
+      "ordinary_publication": false,
+      "replacement_policies": [],
+      "io_semantics": {
+        "ioContractVersion": 1,
+        "ioOperations": [
+          {
+            "operation": "read.begin",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "read.status",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "read",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "read.close",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "preserved",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "retainedCapture",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "list",
+            "kind": "capture",
+            "route": "native",
+            "support": "supported",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "publish",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "delete",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "rename",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "directory.ensure",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          },
+          {
+            "operation": "directory.remove",
+            "kind": "capture",
+            "route": "native",
+            "support": "unavailable",
+            "identityOutcome": "provider",
+            "captureConsistency": "stableAfterCapture",
+            "listingConsistency": "immutableCapture",
+            "recoveryModel": "intentAndReceipt",
+            "wholeObjectBuffering": false,
+            "evidenceRef": "plugins/DbExport.cs"
+          }
+        ],
+        "ioPolicies": [],
+        "ioConditions": [
+          {
+            "operation": "delete",
+            "tokenKind": "revision",
+            "enforcementPoint": "backendMutation",
+            "atomic": null,
+            "support": "unavailable",
+            "evidenceRef": "plugins/DbExport.cs"
+          }
+        ],
+        "ioMetadata": [],
+        "ioRelations": [
+          {
+            "relation": "sameObject",
+            "evidenceKind": "canonicalLocation",
+            "support": "supported",
+            "identityFields": "captureId,representation"
+          },
+          {
+            "relation": "sameObject",
+            "evidenceKind": "physicalAlias",
+            "support": "unknown"
+          },
+          {
+            "relation": "link",
+            "evidenceKind": "logicalEntriesOnly",
+            "support": "supported"
+          }
+        ]
+      },
+      "optional_build_flag": "--include-evidence",
+      "native_qualification": "Check source, access and runtime behavior on the receiving system. WindowsEvents requires Windows.",
+      "source_allocation": "source-specific: full file/native response or one record may allocate",
+      "editable_metadata": []
+    }
+  ],
+  "error_policy": {
+    "typed_codes_preserved": true,
+    "uncertainty_precedes_message": true,
+    "publishing_retry_requires_reconciliation": true,
+    "cleanup_table": "oErrorData.CleanupErrors",
+    "cleanup_columns": [
+      "Action",
+      "Resource",
+      "Code",
+      "Message"
+    ],
+    "sdk_cleanup_context": "error.context.cleanupErrors"
+  },
+  "listing": {
+    "kind_values": [
+      "file",
+      "directory",
+      "both"
+    ],
+    "default_kind": "both",
+    "default_recursive": false,
+    "filter_before_paging": true,
+    "consistency": "Provider-specific fresh keyset or offset view; not a frozen snapshot"
+  },
+  "evidence_levels": [
+    "local-source-tests",
+    "package-validation",
+    "native-compile",
+    "independent-final-readback",
+    "authenticated-runtime",
+    "owned-cleanup",
+    "consumer-acceptance"
+  ],
+  "source_hash_encoding": "UTF-8 text with LF line endings, no BOM",
+  "source_sha256": {
+    "contracts/bpm/operations.json": "sha256:ada96710923deef78c6eb5d63ad9748f43f7e9f336bf4f6a2c460d4ffe863953",
+    "contracts/efx/operations.json": "sha256:4e75c315b3c3bb4a2cf9787390812cc49787a50df252d7e51705689180cff6ea",
+    "contracts/efx/package.schema.json": "sha256:07968aac29b3d67f86b3451bd885b5f939c2041d4a93067b9539c68d0775b0e6",
+    "contracts/io/schema.json": "sha256:3ca9082babfe3f33ea8ad63852e099ac36d333e3e3e0738cc5d129a324b75dc4",
+    "package.json": "sha256:6ac6a7d4cced8b892a91a8fccb1df4fdc7ec54a0623f1e6b5333fa77a9a21a2c",
+    "plugins/Attachments.cs": "sha256:263a382671cd8a76854902569d65df00623bb2ff634f43d898d794a09292baec",
+    "plugins/BOExport.cs": "sha256:324534c0a8aa5a86663bc4900946daab73b4674c6218f84d02071c5752497837",
+    "plugins/Baq.cs": "sha256:ae9686d091c7a78957aa1c9af6c986596f2d5d6a1ee79e9731f3ccfa0e485879",
+    "plugins/Bpm.cs": "sha256:e2ddc6d2c7a96ba18a03bf1e1da46a4e304e6e408931161fadbe2d1bc23acd36",
+    "plugins/CustomizationStore.cs": "sha256:0f48e527baf59571047d35bddd067abd89af4f4dc38f00973c9e457a03a1345c",
+    "plugins/DbExport.cs": "sha256:a6c861254ef8a2227eba99960f5f75e07ff3f2dfd58a65d8f0be4f8d081ce424",
+    "plugins/Efx.cs": "sha256:d88fb01d05833f066026aa9ce6339040bb09d2cd3d964a0c55c7848e496fdd01",
+    "plugins/FileStore.cs": "sha256:0710ee3ebd458eb6719cec636752713d1fe886c6cfa3ee67eeb3f388a2fa380d",
+    "plugins/FileTransfer.cs": "sha256:964cbcbafe7c5747d5c75b4e4036dd8d2c1c79da48d95a6c20a6dcd574fece43",
+    "plugins/Logs.cs": "sha256:da36be74a80ecd781aaac87340949168403e2ab03a3c14feadad36fa7ab472a5",
+    "plugins/PostingLogs.cs": "sha256:a6f59beee2c98cbf77cae3b5f0d9d9819da828b22b1889b213507a82f07439ed",
+    "plugins/ReportStore.cs": "sha256:fa24dcb9e75d7060806a13e065ca522b9893c04725019dedf30136495e579c37",
+    "plugins/Reports.cs": "sha256:157a56aa818d2cf1bb0ed93350b8f3761a5e9657175121ba3c583dcd01217d82",
+    "plugins/SandboxFolder.cs": "sha256:59065009c42d3a2d8375a7a048a64b247b92fb5e1a6b3106765c9d633382d2ef",
+    "plugins/ServerReferences.cs": "sha256:3e0b981f8eb636c85b51f5f18eeed93f7571e291b301b0555c7c30f4090efd1b",
+    "plugins/Ssrs.cs": "sha256:c374b7302636b5baf5ec09fb80cc416e290c7c2a91baed0429c3dcb62212316d",
+    "plugins/SystemMonitor.cs": "sha256:2b34d699f2e9ca051c515781c63273715d3ae218ddce1332da7b009dcc3ab124",
+    "plugins/Table.cs": "sha256:919b69a9a5e4149dcb1c67ac94dbc294021620c6f426ffd429e129a1abe532a9",
+    "plugins/WindowsEvents.cs": "sha256:7af168ba644a68d84e12fe1c71ec4fa7fcc247a370cf3920d544226944db57fd",
+    "plugins/Zip.cs": "sha256:63245e33e56a800b7b5a583d4a8cb6d3c3f2d19470a6ec3b3246e064628fd012",
+    "plugins/bpm/Admin.cs": "sha256:ed57ebd530f48aa855078123104e4d99393c4754b3a0df246d86f3ca96142c64",
+    "plugins/bpm/Authoring.cs": "sha256:19940bcc141062fd59cbb8d09d473ee4715620312fb5b98ca4ca70d0a91d7a22",
+    "plugins/bpm/Capture.cs": "sha256:e92300def1c7d8cabdcaeed3ec7ce6f62e8ff6f4138fd698795a1dde52fd6334",
+    "plugins/bpm/Changes.cs": "sha256:0f2f65302e650bc8f6f230145113215823d4aea5a4fef6540ccfd9422110d653",
+    "plugins/bpm/Content.cs": "sha256:1891d866ab53b64b22cf93cdf05e4308ebd6d2316cdf9fa091f1e3a536d6f539",
+    "plugins/bpm/Copy.cs": "sha256:d37a19ed542c4619c477874df06a45456c296e1279de6c05bacf725fec1443a6",
+    "plugins/bpm/CopyChecks.cs": "sha256:8282e7c42e23f615ae693cb13e89e8e72e754cd436a73e745707a4e8ca31d2ea",
+    "plugins/bpm/Input.cs": "sha256:d28f884b151f8c8de93b26397205626ce71ec80f3f679eb8ff0f4978e3ed8418",
+    "plugins/bpm/Reads.cs": "sha256:a56d7233713eeeecb0ac0a6ad203e03cbd382ecf481c075645a0516a1379692d",
+    "plugins/bpm/State.cs": "sha256:b4155f199c20222ed044e77ee35016cd09b910a5e991e27a097527c1c6081bb3",
+    "plugins/bpm/Views.cs": "sha256:88ad0cb4be105f83bc36d568f89d45066f9b9de24ce90638796840a51ed4549d",
+    "plugins/content/Report.cs": "sha256:21ce398c6e3a9bbb7c4c49f918594886eedf826cb22a1c278c03a7ec979ce4d1",
+    "plugins/content/Scan.cs": "sha256:2f50ab013c0c872dfbbd8bbdb1c9be255ead5b21ac623777f86debd8889ed827",
+    "plugins/content/Workflow.cs": "sha256:409eec639756a8339e7d1fcb7e57d8d704eda9e649a0f5cfa963def9361d268c",
+    "plugins/efx/Authoring.cs": "sha256:320377d29e6ebfc44c0e1810fedd215ac60726d7ae66aae842836e34167bd0b9",
+    "plugins/efx/Capture.cs": "sha256:c040bd48be7a8a70f3b4d24542b846f1dbdab5540ab34516c34405574e447029",
+    "plugins/efx/Changes.cs": "sha256:d65a713e54abb6159f6ca73b5b84a09c1d84742591a7e2dcb84df0b84d20b894",
+    "plugins/efx/Content.cs": "sha256:93c732209b50dda7f3b71b029b528867b6401f22102a2c223ac2f4fc5508d6ea",
+    "plugins/efx/Copy.cs": "sha256:995275beb14ad217b2748388c80ec3b862522c46668eb5b41ae68cdcd1b1e0d2",
+    "plugins/efx/Input.cs": "sha256:24453ade8ad064e56a794516ac62205d64b3df16b77245c5089306e8b4394308",
+    "plugins/efx/InputViews.cs": "sha256:79300a0831ba42eefc232bd994746b1045b747217eb4a1dedb5d57f4c07d2524",
+    "plugins/efx/Lifecycle.cs": "sha256:8ce407c6f1756e90d58a7d073db0dab725598a8672aa1d74996ca068e86e70a7",
+    "plugins/efx/Metadata.cs": "sha256:2593149bb7ab01f8938bcb8fd17f387e47aa24db2f4ecbc70de0d3219214a15f",
+    "plugins/efx/NativeReads.cs": "sha256:00f173a278b0a1830c4a729fcbe22720bf53cd583b27dc85e794864bf985d1b4",
+    "plugins/efx/Options.cs": "sha256:3518e96c82c8aa631f6df4fbdac3ba274f06f108465b1116cbc2591bfb158284",
+    "plugins/efx/Packages.cs": "sha256:3543d04b95d51264ef1b5d74f44662d302c2282aef23fd51a26f397e197fbf47",
+    "plugins/efx/Selection.cs": "sha256:24306696e682728c1810bc4f3915ef1034821320407b18e04b4e796e91e687c8",
+    "plugins/efx/State.cs": "sha256:4c469afa98fbdc7b888ae7989f7b0c3cb9bfbda750ab654bcd1215582c6820e4",
+    "plugins/efx/Views.cs": "sha256:f53133e1f5a57e64b12558e9be564b4d83693c6b871241c9b22a6cbbd6660436",
+    "plugins/evidence/BOExportOperations.cs": "sha256:9e790c228a7ba16bcf6f860edc4c1e424d007e9d463a511db5b657c6e3293381",
+    "plugins/evidence/BOExportSource.cs": "sha256:06be148186605742976e3928e22b609ae9204144d15f86707400a45767e73a3f",
+    "plugins/evidence/Capture.cs": "sha256:68ebc432bd8182253a975c95a6ab3d0f9b8acf84359b0d5cb82a02366bf59375",
+    "plugins/evidence/Codecs.cs": "sha256:8fa5e25be2a5bd7c8debe0bd23e87661d6e4823ccaec4ff1502e434db6cd29a9",
+    "plugins/evidence/Dataset.cs": "sha256:c225cb14c918b7bcd0abc130eb16d60c4060a8c559724cf6ea5e6ace27978211",
+    "plugins/evidence/DbExportOperations.cs": "sha256:4ec61dcb86ebca612ec629921d07b9f29e617ab81b70dc4120bda30b5f7d31bd",
+    "plugins/evidence/DbExportSource.cs": "sha256:9a5b984ca90d0767c5cb4e7b0c213ed3c5e1e911172db4275509c4827c2d0de0",
+    "plugins/evidence/EpicorDbRendering.cs": "sha256:3ce199e1fee7acaa899c4b3b635f0a62b7304b9393a1fb1385b124e7c5ba8350",
+    "plugins/evidence/LogsOperations.cs": "sha256:0e14629696f1a5d01eed1773a4e1f3cc72e4668d48a704f98b1562963d05d789",
+    "plugins/evidence/LogsSource.cs": "sha256:2b5eca2b1988354653726d74d07529102382b1c0741570259a922ab8e8610359",
+    "plugins/evidence/PostingLogsOperations.cs": "sha256:52b787e27625c4b95739a186fa15fdd4636eb6d9ea1929e8b1f0552eebcc9b0e",
+    "plugins/evidence/PostingLogsSource.cs": "sha256:f6b5427934858e58c8a55d531630be1655cab8726405b69884b55054837402b7",
+    "plugins/evidence/Prelude.cs": "sha256:53ba10c9b221cbe61bfb40335829632b15b06ce55ca85aef004e874d10aeb68b",
+    "plugins/evidence/SsrsCorrelation.cs": "sha256:747be887c983581348e9b5ac3c94e83421e9c2d1472c934147d75fada91f2721",
+    "plugins/evidence/SsrsOperations.cs": "sha256:15b189eb73d44529885f4058323922f74886f5a69ec8d5bacf72e6ff3c000f72",
+    "plugins/evidence/SsrsSource.cs": "sha256:97594803e3577b0e1227f4ca2706c986b6db36f5412276fbd4c10cc5bb8c0c38",
+    "plugins/evidence/WindowsEventsOperations.cs": "sha256:1248a31833957028ff1b4bd5f3fe9677566041f1d03f2575f8fb6f4d447a0993",
+    "plugins/evidence/WindowsEventsSource.cs": "sha256:fdc5e18936478712389332afef1c995f6b47db998ab88f7ff755fbfdde119562",
+    "plugins/filestore.mjs": "sha256:ed1dde13b8a2845b61d90442dceeaa1ef9a8349d863b41b4f000007a9156de2e",
+    "plugins/filestore/Aggregate.cs": "sha256:6b0246cbce55f08979864ce8a30d31a838868cefbb0e10cef7a1feccdc28e3b4",
+    "plugins/managed/CustomizationPublication.cs": "sha256:e62c6e6dc83c9501ace447c0085e9af833c88fa41ace95605c088b21e7a22155",
+    "plugins/managed/ListingPage.cs": "sha256:22725615fdf18d00dfcfcad73bacccc08dac2d7ba5815de205f0528a36d6be89",
+    "plugins/managed/OwnedIO.cs": "sha256:eacfd9a2b95ab5f3e85811ea17e4365509403c7acbae67a12a91a59aef3bacec",
+    "plugins/managed/SnapshotCopy.cs": "sha256:ed84b15d24c8578b799735f4ca36a999b3e12e4b42c774b2f7637bc9ef5c9110",
+    "plugins/reports/Package.cs": "sha256:c3841ba0fa6f73a9a8230196f6e36254e0602e82ce76fc1af8ad497a05a2c24c",
+    "plugins/reports/Reads.cs": "sha256:e191d9a39e4ea709d5f17935bc00766991c053a3e94ccca999cfdc5e048a99d1",
+    "plugins/reports/Views.cs": "sha256:bb64b65cf7b6ef86a553af9108ec24978be2232b0a68a6f4edd2e06d38635f81",
+    "plugins/reports/Writes.cs": "sha256:788f0e0cffd51a1173ba42e59c9aebeda2819b84a278ab3ad2aa4a11729de9bf",
+    "plugins/sandbox/Metadata.cs": "sha256:78801a874dbb4b4d41b0a4f06713e32a2ec1666b2c42d42bc33467cff012a6e1",
+    "plugins/silica/GetSilica.cs": "sha256:0aec657299c3a686b2ef00ce025cff4a837e57cfbe5eab202efbe66eff86d98d",
+    "plugins/silica/GetSilicaIO.cs": "sha256:701d62c2718af2b85aa1a859cec4ce9b102c5c5b08b2e9286a16c71600c37d8f",
+    "plugins/silica/SilicaPayload.cs": "sha256:a9c9653975155e8c8dc1cf40b72fdea9bcb2bb517aa28e86dfd9066e68d12478",
+    "plugins/silica/SilicaValue.cs": "sha256:fe13e2b1857c314df0432aa0f40c3bcb01b5745245e1b41850efcd8bc38629d8",
+    "plugins/table/Extension.cs": "sha256:d8f8831a1608e7c735dd8a16eb26d34c16640e1862fad3aa62a362167e861df7",
+    "plugins/zip/ArchiveEngine.cs": "sha256:5ef1d88d929f8dfcbc33f8c5cc21cf6129ba28999a5e178f7c458c9b285ae3f4",
+    "plugins/zip/ArchiveEntryReader.cs": "sha256:574d5b99532a777f79f92593568c3b67ed540714c5d48699c249e9a95286c67e",
+    "plugins/zip/ArchiveRequestReader.cs": "sha256:4e567a58dff81c130ad3a9959634b212b9c0f6524637bfa602357edd84046d0a",
+    "plugins/zip/ArchiveSession.cs": "sha256:9f3b9c0550ff561317022bf7257aa8643505a9d51b0ebf3fad94cf2f9d49d9d2",
+    "plugins/zip/ArchiveSnapshots.cs": "sha256:9e6419f2ec59112f0875ee3488d155278ff1b6c38e6eb00370de238ae3d792b1",
+    "plugins/zip/ArchiveState.cs": "sha256:0537cb80093650771fd5a3716a57aa7b35bcc79d61fcf874532a6294df0f2c38",
+    "scripts/build-native.py": "sha256:69df69b681764ab756bd580a397b8f40e00c9f2d18c8980071785cdb48a56eea",
+    "scripts/entity_framework.py": "sha256:7c0033a87c88430f716aa8bd7db152fadb01c32c1b084f972d753182d42fbcf2",
+    "scripts/io_contract.py": "sha256:f87bf706c3c210d34aa37140775b24bf30a59426f52ed0033a579aec65f57739",
+    "scripts/lanes.py": "sha256:71e536b7925e8c67cf007f02124d09a21b0fc08a0b3a68e57c7724a9fdaef389",
+    "scripts/native-targets.json": "sha256:a2f660735b1e32da09352e5ed46c501a8c8585ef4f285ae6d95c45d09c35cdf5",
+    "scripts/native_api.py": "sha256:fdeab962af07f5d63f148c8e6bfbff170953ad1b796684aabeaae6e4eab06079",
+    "scripts/typed_contract.py": "sha256:d6577c974db695e5499583dec6f56b45c533b2c54908cd574627d1c9faca201a",
+    "server/Bundles.cs": "sha256:cffdd556c0aff9dfb4b6e44492daa62776b636c899795071c75b4907fe8f180a",
+    "server/CallDispatch.cs": "sha256:d14520927ef1924df459aa14caad476e5e328e78b353df68f71e2945d15b1b8e",
+    "server/Dispatch.cs": "sha256:e48a6563718c88a9d64f8809860559b867dfc932c5a2ac09f9ba8e9019d52b1c",
+    "server/IoBatches.cs": "sha256:8b2a7c7b647ae7dfbae128fb9208cf08d979116f60083b9a073115b93610f30d",
+    "server/IoOperations.cs": "sha256:e9e752f752a88add48a1435a10f23197ae7f957deafa1a593e1929cbaf15110b",
+    "server/NativeStage.cs": "sha256:2374a883d2399fdead91a1b79e2f366388a4dfd4cf7eb54ec7af831c50bc22a5",
+    "server/TypedBridge.template.cs": "sha256:2237fd8a1b9f1115fa0cfaa140c3cc60197a5c6bb31b55fdd86ecec78b08e219",
+    "server/UseCall.cs": "sha256:27337519e3bafb2c9f915835bfd2a38f5c4a217e086c0ef91bbdfec5e3a334c2",
+    "server/host.mjs": "sha256:e0decb64a94c8bec2ff8546b52d49ce384b1140874830a6070af19d5112e7a2f",
+    "server/io-coordinator.mjs": "sha256:4836ef1f67a182ef771e261eab01a01f28c315d46bc1e8ec07cf9fc11f0e61e7",
+    "server/io-store.mjs": "sha256:ad33723b7adf5951851dbdc1e8e0360729e8fc76f2b80b9031ae69eaad3a1858",
+    "server/node-staging.mjs": "sha256:6f7d2fc196f00ab428f4366a94f5af645f2f9b46238eada03295e4f205da6a3a",
+    "src/archives.mjs": "sha256:f3e3506150ca8f53afd86f9795532a4cd4873b717424a2c691e02fee716c993d",
+    "src/attachments.mjs": "sha256:ef516bf6827d2a662f4ef9f902a1493951b9bd757819ade80dab441928794e05",
+    "src/baq.mjs": "sha256:62533cd5229f6e2daed075fb26909992462e83b9fd8bcff480a9e9be53e20c1f",
+    "src/batches.mjs": "sha256:c8dfb3e24e7a988f938ff46295e464d258c67124ff9d5e922940084bce20c03a",
+    "src/blob-source.mjs": "sha256:aea48115fe1f2ed16d4febcaca753c0db7ee4082d18213ec71d24da5c8e8eb47",
+    "src/bpm-content.mjs": "sha256:f8d8fee9ce617b7c938bda741bc334c50d92939cffcfebaf792aa3e45ff343cd",
+    "src/bpm.mjs": "sha256:93c44f2a62f3ccbc1dc5996adb6fd504345df190bc52da9bddd43238d6ae85ef",
+    "src/client-types.mjs": "sha256:02ce8be7dc78a27d34ee4410f351d191fd1c8dde6c341ee1bb138ec08edd4350",
+    "src/content-common.mjs": "sha256:aecabc68c044027212d1f8cdd8456c7a090831de81081eec223d46566b747b0e",
+    "src/datasets.mjs": "sha256:c278c87bedc1e078ff8d9263134f90bae0056320242bf7afe62b00dea65bffea",
+    "src/effects.mjs": "sha256:2779bea1dfcef935941ea2db52cad32d881c3fed8b95e18f71df7e8aede7adab",
+    "src/efx-bundle.mjs": "sha256:e523339ffb9a28719284281413355ef5850daeaa29b3e440d686a55798269288",
+    "src/efx-content.mjs": "sha256:fa06a792c48c0bb6d8def6e1e3ff78f6d8d718ae53e7b0f8979b465f584f9e10",
+    "src/efx-package.mjs": "sha256:65dbeb3fbaa5564e7729a2134bbe7623c7ebd15c85832bae0983cb937b3178c5",
+    "src/efx.mjs": "sha256:8ac201db9310b80b963104312b29e74c021ec854fcdf867891e470e867ce6453",
+    "src/epicor-call.mjs": "sha256:5b96bfd1d58a97809f0f6295003837f50cfaa3040b26f5d15b59d7120be7cb8a",
+    "src/evidence-content.mjs": "sha256:20d4acb58646d65c1c40133095da63d8c6c663d83fc00d3b3e9fd051f07d76f0",
+    "src/evidence.mjs": "sha256:0fca8a8927f86691b66a78746ddcb49e6da7441efc836e1c7a7f819acc5bd9fa",
+    "src/ferry.mjs": "sha256:0144cb72ee9583843af981c2543b7a152f4d07663041f148939d44b286fcfbd2",
+    "src/identity.mjs": "sha256:1393959b72fd5c3cfd23b6511418129b8822b80e49c7a8ba0ce14087567b0da0",
+    "src/io-contract.mjs": "sha256:81acc3f1a998cbb11d8e90eb1775b69d804e47aaad127f37772c3418170c5f67",
+    "src/io.mjs": "sha256:97f4078fdc3a54e8065c2fbb7b21e4acd9675f43a47d900a447680bc6eb6a187",
+    "src/iteration.mjs": "sha256:133b5f0a70080be6fdd1f463eb1c6da3ecfed6c8685d861aaa2c000c769ea67a",
+    "src/native-content.mjs": "sha256:84b520fd04275bcec3049ee666d99f27336dc74e05f6e82cafc24f6ac8d567ea",
+    "src/node-files.mjs": "sha256:a8c58c1eeee0d29bc277f07e86302e7d19977864f7c2b5636a88f5c52070979b",
+    "src/readers.mjs": "sha256:270c076e273f5392bc1ef17ac6e327d129ca0b1287fcd5519cc13718303e9b7c",
+    "src/report-store.mjs": "sha256:e36d413c771660f1ffb33b7f81736c5ada10addddb21fdda40b6bce09d0cca4b",
+    "src/reports.mjs": "sha256:a71d13aeb602ed9124570e00d765de76c88133aa00d5af80b6c10e04c7ebba93",
+    "src/sha256.mjs": "sha256:36335231b494386be2b1166196f5e9d6e30fa84da32482aa3952f7773be721d8",
+    "src/system-monitor.mjs": "sha256:8d532072ce0bbcb0aec01a612bb2132cabbe662d3a744964fa5b38c52cdf3e06",
+    "src/table.mjs": "sha256:21eb81ece5fb2db45f63d8bb3b6c23dbdd2c3596ebaffd57876ad264b9cbd1c4",
+    "src/verification.mjs": "sha256:cee025f05225f5bfa183a2c55d1f743c3816310fb06a8dacb1b221df2b3cfae6",
+    "src/walk.mjs": "sha256:74ed63e00e9b70d1d6446a4cd075069111aeb538ee6ee8b3492cabcd2a2982f8"
+  }
+}

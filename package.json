@@ -1,0 +1,122 @@
+{
+  "name": "@simia-llc/ferry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/ferry.d.ts",
+      "import": "./src/ferry.mjs",
+      "default": "./src/ferry.mjs"
+    },
+    "./epicor": {
+      "types": "./types/epicor-call.d.ts",
+      "import": "./src/epicor-call.mjs",
+      "default": "./src/epicor-call.mjs"
+    },
+    "./blob-source": {
+      "types": "./types/blob-source.d.ts",
+      "import": "./src/blob-source.mjs",
+      "default": "./src/blob-source.mjs"
+    },
+    "./node-files": {
+      "types": "./types/node-files.d.ts",
+      "import": "./src/node-files.mjs",
+      "default": "./src/node-files.mjs"
+    },
+    "./host": {
+      "types": "./types/host.d.ts",
+      "import": "./server/host.mjs",
+      "default": "./server/host.mjs"
+    },
+    "./filestore": {
+      "types": "./types/filestore.d.ts",
+      "import": "./plugins/filestore.mjs",
+      "default": "./plugins/filestore.mjs"
+    },
+    "./node-staging": {
+      "types": "./types/node-staging.d.ts",
+      "import": "./server/node-staging.mjs",
+      "default": "./server/node-staging.mjs"
+    },
+    "./datasets": {
+      "types": "./types/datasets.d.ts",
+      "import": "./src/datasets.mjs",
+      "default": "./src/datasets.mjs"
+    },
+    "./efx": {
+      "types": "./types/efx.d.ts",
+      "import": "./src/efx.mjs",
+      "default": "./src/efx.mjs"
+    },
+    "./efx-package": {
+      "types": "./types/efx-package.d.ts",
+      "import": "./src/efx-package.mjs",
+      "default": "./src/efx-package.mjs"
+    },
+    "./efx-content": {
+      "types": "./types/efx-content.d.ts",
+      "import": "./src/efx-content.mjs",
+      "default": "./src/efx-content.mjs"
+    },
+    "./bpm": {
+      "types": "./types/bpm.d.ts",
+      "import": "./src/bpm.mjs",
+      "default": "./src/bpm.mjs"
+    },
+    "./baq": {
+      "types": "./types/baq.d.ts",
+      "import": "./src/baq.mjs",
+      "default": "./src/baq.mjs"
+    },
+    "./reports": {
+      "types": "./types/reports.d.ts",
+      "import": "./src/reports.mjs",
+      "default": "./src/reports.mjs"
+    },
+    "./report-store": {
+      "types": "./types/report-store.d.ts",
+      "import": "./src/report-store.mjs",
+      "default": "./src/report-store.mjs"
+    },
+    "./table": {
+      "types": "./types/table.d.ts",
+      "import": "./src/table.mjs",
+      "default": "./src/table.mjs"
+    },
+    "./attachments": {
+      "types": "./types/attachments.d.ts",
+      "import": "./src/attachments.mjs",
+      "default": "./src/attachments.mjs"
+    },
+    "./system-monitor": {
+      "types": "./types/system-monitor.d.ts",
+      "import": "./src/system-monitor.mjs",
+      "default": "./src/system-monitor.mjs"
+    },
+    "./bpm-content": {
+      "types": "./types/bpm-content.d.ts",
+      "import": "./src/bpm-content.mjs",
+      "default": "./src/bpm-content.mjs"
+    },
+    "./evidence": {
+      "types": "./types/evidence.d.ts",
+      "import": "./src/evidence.mjs",
+      "default": "./src/evidence.mjs"
+    },
+    "./evidence-content": {
+      "types": "./types/evidence-content.d.ts",
+      "import": "./src/evidence-content.mjs",
+      "default": "./src/evidence-content.mjs"
+    }
+  },
+  "types": "./types/ferry.d.ts",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simia-llc/Ferry.git"
+  }
+}

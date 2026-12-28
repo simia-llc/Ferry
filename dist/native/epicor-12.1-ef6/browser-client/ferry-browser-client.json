@@ -1,0 +1,19 @@
+{
+  "contract": "ferry/browser-client/1",
+  "sdkVersion": "1.0.0",
+  "bytes": 309204,
+  "sha256": "8c5ec632883090c0c7ef020903ab00bec51987f66a68d1155c1edb58012db87c",
+  "exports": [
+    "createFerry",
+    "createEpicorCall",
+    "createBlobSource",
+    "validateFerryClientTypes"
+  ],
+  "declarations": {
+    "contract": "ferry/browser-types/1",
+    "bytes": 62377,
+    "sha256": "50fc87a3eeff083569c528cba524a130932e28ba5f38c1670c37470dfc5511cb",
+    "sourceSha256": "8c5ec632883090c0c7ef020903ab00bec51987f66a68d1155c1edb58012db87c",
+    "entryPoint": "ferry-browser-client.d.ts"
+  }
+}
